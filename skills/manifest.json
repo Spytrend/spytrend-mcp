@@ -1,147 +1,1713 @@
 {
-  "version": "1.0.3",
+  "version": "1.2.0",
+  "resource_base": "spytrend://skills/v1.2.0/",
+  "http_base": "/skills/v1.2.0/",
+  "archive_path": "/skills/v1.2.0/spytrend-skills-v1.2.0.zip",
   "contract": "contract.md",
   "skills": [
     {
       "name": "spytrend-vertical-intel",
       "prompt": "spytrend_vertical_intel",
       "title": "Vertical intelligence",
-      "description": "Map an entire advertising vertical or niche in a chosen market with SpyTrend MCP data: server-ranked advertiser leaderboards, the advertising networks behind them, most reused creatives and fresh launch velocity from a database of 1B+ tracked Meta ads. Use when the user wants to research a niche before entering it, see who the top advertisers in a category are, find which creatives dominate a market, or check how saturated a vertical is. Also use when the user mentions \"what's running in the nutra vertical,\" \"top advertisers in gambling,\" \"market overview for a niche,\" \"which niches are heating up,\" \"ad landscape in a country,\" or asks what everyone is advertising in a category (nutra, dating, crypto, finance, e-commerce, beauty, weight loss, betting). Always use this instead of answering from memory when asked what is being advertised in a niche. Not for one advertiser, one website or one keyword: use spytrend-advertiser-overview, spytrend-website-review or spytrend-keyword-search.",
+      "description": "Map an entire advertising vertical or niche in a chosen market with Spytrend MCP data: server-ranked advertiser leaderboards, the advertising networks behind them, most reused creatives and fresh launch velocity from a database of 1B+ tracked Meta ads. Use when the user wants to research a niche before entering it, see who the top advertisers in a category are, find which creatives dominate a market, or check how saturated a vertical is. Also use when the user mentions \"what's running in the nutra vertical,\" \"top advertisers in gambling,\" \"market overview for a niche,\" \"which niches are heating up,\" \"ad landscape in a country,\" or asks what everyone is advertising in a category (nutra, dating, crypto, finance, e-commerce, beauty, weight loss, betting). Always use this instead of answering from memory when asked what is being advertised in a niche. Not for one advertiser, one website or one keyword: use spytrend-advertiser-overview, spytrend-website-review or spytrend-keyword-search.",
       "input_schema": "schemas/vertical-intel.input.json",
       "tools": [
-        {"name": "get_usage", "response_fields": ["remaining"]},
-        {"name": "get_trends", "params": ["dimension", "ai_category", "country", "min_geo_share", "sort_by", "limit"], "response_fields": ["data", "meta.dimension_semantics", "total_status"]},
-        {"name": "search_webmasters", "params": ["ai_category", "countries", "min_geo_share", "sort_by", "limit"], "response_fields": ["pagination.total", "pagination.total_status"]},
-        {"name": "search_creatives", "params": ["categories", "countries", "sort_by", "period_from", "period_to", "limit"], "response_fields": ["data.total_ads", "data.ads_in_period", "pagination.period_axis"]},
-        {"name": "get_media", "params": ["entity_type", "ids"], "response_fields": ["items", "failures"]}
+        {
+          "name": "get_usage",
+          "response_fields": [
+            "remaining"
+          ]
+        },
+        {
+          "name": "get_trends",
+          "params": [
+            "dimension",
+            "ai_category",
+            "country",
+            "min_geo_share",
+            "sort_by",
+            "limit"
+          ],
+          "response_fields": [
+            "data",
+            "meta.dimension_semantics",
+            "total_status"
+          ]
+        },
+        {
+          "name": "search_webmasters",
+          "params": [
+            "ai_category",
+            "countries",
+            "min_geo_share",
+            "sort_by",
+            "limit"
+          ],
+          "response_fields": [
+            "pagination.total",
+            "pagination.total_status"
+          ]
+        },
+        {
+          "name": "search_creatives",
+          "params": [
+            "categories",
+            "countries",
+            "sort_by",
+            "period_from",
+            "period_to",
+            "limit"
+          ],
+          "response_fields": [
+            "data.total_ads",
+            "data.ads_in_period",
+            "pagination.period_axis"
+          ]
+        },
+        {
+          "name": "search_ads",
+          "params": [
+            "advertiser_id",
+            "categories",
+            "countries",
+            "status_today",
+            "dedupe",
+            "limit"
+          ],
+          "response_fields": [
+            "pagination.total",
+            "pagination.total_status"
+          ]
+        },
+        {
+          "name": "get_ad",
+          "params": [
+            "id"
+          ]
+        },
+        {
+          "name": "get_ads",
+          "params": [
+            "ids"
+          ]
+        },
+        {
+          "name": "get_media",
+          "params": [
+            "entity_type",
+            "ids"
+          ],
+          "response_fields": [
+            "items",
+            "failures"
+          ]
+        }
       ],
       "arguments": [
-        {"name": "vertical", "title": "Vertical", "description": "Advertising vertical or category.", "required": true, "max_length": 100},
-        {"name": "country", "title": "Country", "description": "Optional ISO-2 country code.", "max_length": 2},
-        {"name": "period_from", "title": "Period start", "description": "Inclusive YYYY-MM-DD start date.", "max_length": 10},
-        {"name": "period_to", "title": "Period end", "description": "Inclusive YYYY-MM-DD end date.", "max_length": 10},
-        {"name": "depth", "title": "Depth", "description": "Report depth.", "allowed": ["lean", "standard", "deep"]},
-        {"name": "output_mode", "title": "Output", "description": "Preferred output mode.", "allowed": ["chat", "markdown", "html"]},
-        {"name": "language", "title": "Language", "description": "BCP-47 output language; defaults to the user's language.", "max_length": 16},
-        {"name": "include_media", "title": "Media", "description": "Whether confirmed media retrieval is allowed.", "allowed": ["false", "true"]}
+        {
+          "name": "vertical",
+          "title": "Vertical",
+          "description": "Advertising vertical or category.",
+          "required": true,
+          "max_length": 100
+        },
+        {
+          "name": "country",
+          "title": "Country",
+          "description": "Optional ISO-2 country code.",
+          "max_length": 2
+        },
+        {
+          "name": "period_from",
+          "title": "Period start",
+          "description": "Inclusive YYYY-MM-DD start date.",
+          "max_length": 10
+        },
+        {
+          "name": "period_to",
+          "title": "Period end",
+          "description": "Inclusive YYYY-MM-DD end date.",
+          "max_length": 10
+        },
+        {
+          "name": "depth",
+          "title": "Depth",
+          "description": "Report depth.",
+          "allowed": [
+            "lean",
+            "standard",
+            "deep"
+          ]
+        },
+        {
+          "name": "output_mode",
+          "title": "Output",
+          "description": "Preferred output mode.",
+          "allowed": [
+            "chat",
+            "markdown",
+            "html"
+          ]
+        },
+        {
+          "name": "language",
+          "title": "Language",
+          "description": "BCP-47 output language; defaults to the user's language.",
+          "max_length": 16
+        },
+        {
+          "name": "include_media",
+          "title": "Media",
+          "description": "Whether confirmed media retrieval is allowed.",
+          "allowed": [
+            "false",
+            "true"
+          ]
+        }
       ]
     },
     {
       "name": "spytrend-advertiser-overview",
       "prompt": "spytrend_advertiser_overview",
       "title": "Advertiser overview",
-      "description": "Rank the top advertiser pages in a chosen vertical and country and profile each in depth with SpyTrend MCP data: current winning ads, freshly launched ads, creatives and destination pages, from a database of 1B+ tracked Meta ads. Use when the user wants to see who the biggest advertisers in a market are and what they run, profile market leaders' current ads, check which pages have the most active ads, or catch fresh launches from top pages. Also use when the user mentions \"spy on competitor ads,\" \"top advertisers in a niche or country,\" \"biggest advertisers,\" \"what are market leaders running,\" \"longest-running ads,\" \"profile the top pages,\" \"whose ads dominate this geo,\" or \"show the winners top advertisers run right now.\" Not for a whole-vertical map with networks and creative rankings (use spytrend-vertical-intel), one website (use spytrend-website-review) or a text search (use spytrend-keyword-search).",
+      "description": "Rank the top advertiser pages in a chosen vertical and country and profile each in depth with Spytrend MCP data: current winning ads, freshly launched ads, creatives and destination pages, from a database of 1B+ tracked Meta ads. Use when the user wants to see who the biggest advertisers in a market are and what they run, profile market leaders' current ads, check which pages have the most active ads, or catch fresh launches from top pages. Also use when the user mentions \"spy on competitor ads,\" \"top advertisers in a niche or country,\" \"biggest advertisers,\" \"what are market leaders running,\" \"longest-running ads,\" \"profile the top pages,\" \"whose ads dominate this geo,\" or \"show the winners top advertisers run right now.\" Not for a whole-vertical map with networks and creative rankings (use spytrend-vertical-intel), one website (use spytrend-website-review) or a text search (use spytrend-keyword-search).",
       "input_schema": "schemas/advertiser-overview.input.json",
       "tools": [
-        {"name": "get_usage", "response_fields": ["remaining"]},
-        {"name": "get_trends", "params": ["dimension", "ai_category", "country", "min_geo_share", "sort_by", "limit"], "response_fields": ["data.launched_14d", "data.filter_match.exact_active", "data.filter_match.exact_available"]},
-        {"name": "search_creatives", "params": ["fanpages", "categories", "sort_by", "limit"], "response_fields": ["data.total_ads", "data.active_ads_today", "pagination.sort_semantics"]},
-        {"name": "search_ads", "params": ["page_id", "categories", "countries", "status_today", "sort_by", "dedupe", "limit"], "response_fields": ["data.first_seen_date", "data.start_date", "pagination.total_status"]},
-        {"name": "get_advertiser", "params": ["id"], "response_fields": ["card_status", "total_ads", "active_ads", "ai_coverage"]},
-        {"name": "get_media", "params": ["entity_type", "ids"], "response_fields": ["items", "failures"]}
+        {
+          "name": "get_usage",
+          "response_fields": [
+            "remaining"
+          ]
+        },
+        {
+          "name": "get_trends",
+          "params": [
+            "dimension",
+            "ai_category",
+            "country",
+            "min_geo_share",
+            "sort_by",
+            "limit"
+          ],
+          "response_fields": [
+            "data.launched_14d",
+            "data.filter_match.exact_active",
+            "data.filter_match.exact_available"
+          ]
+        },
+        {
+          "name": "search_creatives",
+          "params": [
+            "fanpages",
+            "categories",
+            "sort_by",
+            "limit"
+          ],
+          "response_fields": [
+            "data.total_ads",
+            "data.active_ads_today",
+            "pagination.sort_semantics"
+          ]
+        },
+        {
+          "name": "search_ads",
+          "params": [
+            "page_id",
+            "categories",
+            "countries",
+            "status_today",
+            "sort_by",
+            "dedupe",
+            "limit"
+          ],
+          "response_fields": [
+            "data.first_seen_date",
+            "data.start_date",
+            "pagination.total_status"
+          ]
+        },
+        {
+          "name": "get_advertiser",
+          "params": [
+            "id"
+          ],
+          "response_fields": [
+            "card_status",
+            "total_ads",
+            "active_ads",
+            "ai_coverage"
+          ]
+        },
+        {
+          "name": "get_ad",
+          "params": [
+            "id"
+          ]
+        },
+        {
+          "name": "get_ads",
+          "params": [
+            "ids"
+          ]
+        },
+        {
+          "name": "get_media",
+          "params": [
+            "entity_type",
+            "ids"
+          ],
+          "response_fields": [
+            "items",
+            "failures"
+          ]
+        }
       ],
       "arguments": [
-        {"name": "vertical", "title": "Vertical", "description": "Advertising vertical or category.", "required": true, "max_length": 100},
-        {"name": "country", "title": "Country", "description": "ISO-2 country code.", "required": true, "max_length": 2},
-        {"name": "limit", "title": "Profiles", "description": "Maximum advertiser profiles to inspect.", "allowed": ["3", "5", "10"]},
-        {"name": "output_mode", "title": "Output", "description": "Preferred output mode.", "allowed": ["chat", "markdown", "html"]},
-        {"name": "language", "title": "Language", "description": "BCP-47 output language; defaults to the user's language.", "max_length": 16},
-        {"name": "include_media", "title": "Media", "description": "Whether confirmed media retrieval is allowed.", "allowed": ["false", "true"]}
+        {
+          "name": "vertical",
+          "title": "Vertical",
+          "description": "Advertising vertical or category.",
+          "required": true,
+          "max_length": 100
+        },
+        {
+          "name": "country",
+          "title": "Country",
+          "description": "ISO-2 country code.",
+          "required": true,
+          "max_length": 2
+        },
+        {
+          "name": "limit",
+          "title": "Profiles",
+          "description": "Maximum advertiser profiles to inspect.",
+          "allowed": [
+            "3",
+            "5",
+            "10"
+          ]
+        },
+        {
+          "name": "output_mode",
+          "title": "Output",
+          "description": "Preferred output mode.",
+          "allowed": [
+            "chat",
+            "markdown",
+            "html"
+          ]
+        },
+        {
+          "name": "language",
+          "title": "Language",
+          "description": "BCP-47 output language; defaults to the user's language.",
+          "max_length": 16
+        },
+        {
+          "name": "include_media",
+          "title": "Media",
+          "description": "Whether confirmed media retrieval is allowed.",
+          "allowed": [
+            "false",
+            "true"
+          ]
+        }
       ]
     },
     {
       "name": "spytrend-webmaster-overview",
       "prompt": "spytrend_webmaster_overview",
       "title": "Advertising network overview",
-      "description": "Profile the advertising network behind a domain or a group of ads with SpyTrend MCP data: connected domains, advertiser pages, identifiers tying ads to one operator, target countries and the creatives that operation reuses most, from a database of 1B+ tracked Meta ads. Use when the user wants to know who is behind a set of ads, see everything one operator or competitor runs across pages and domains, or check whether identical ads on different pages belong to one player. Also use when the user mentions \"ads spy across pages,\" \"who is behind these ads,\" \"everything this operator runs,\" \"same company running ads across pages,\" \"what other domains does this advertiser operate,\" \"the whole operation,\" \"network behind a landing domain,\" or \"trace who launched these ads.\" Not for ranking advertiser pages in a market (use spytrend-advertiser-overview) and not for a website's traffic review (use spytrend-website-review).",
+      "description": "Profile the advertising network behind a domain or a group of ads with Spytrend MCP data: connected domains, advertiser pages, identifiers tying ads to one operator, target countries and the creatives that operation reuses most, from a database of 1B+ tracked Meta ads. Use when the user wants to know who is behind a set of ads, see everything one operator or competitor runs across pages and domains, or check whether identical ads on different pages belong to one player. Also use when the user mentions \"ads spy across pages,\" \"who is behind these ads,\" \"everything this operator runs,\" \"same company running ads across pages,\" \"what other domains does this advertiser operate,\" \"the whole operation,\" \"network behind a landing domain,\" or \"trace who launched these ads.\" Not for ranking advertiser pages in a market (use spytrend-advertiser-overview) and not for a website's traffic review (use spytrend-website-review).",
       "input_schema": "schemas/webmaster-overview.input.json",
       "tools": [
-        {"name": "get_usage", "response_fields": ["remaining"]},
-        {"name": "search_webmasters", "params": ["domain", "query", "limit"], "response_fields": ["pagination.total", "pagination.total_status"]},
-        {"name": "get_webmaster", "params": ["id"], "response_fields": ["analytics_pending", "fanpages_status", "top_creatives", "attribution_link_stats"]},
-        {"name": "search_creatives", "params": ["webmaster_id", "categories", "sort_by", "limit"], "response_fields": ["data.total_ads", "pagination.sort_semantics"]},
-        {"name": "search_ads", "params": ["webmaster_id", "categories", "countries", "country_match", "status_today", "sort_by", "dedupe", "limit"], "response_fields": ["data.first_seen_date", "data.start_date", "analysis.date_basis"]},
-        {"name": "get_media", "params": ["entity_type", "ids"], "response_fields": ["items", "failures"]}
+        {
+          "name": "get_usage",
+          "response_fields": [
+            "remaining"
+          ]
+        },
+        {
+          "name": "search_webmasters",
+          "params": [
+            "domain",
+            "query",
+            "limit"
+          ],
+          "response_fields": [
+            "pagination.total",
+            "pagination.total_status"
+          ]
+        },
+        {
+          "name": "get_webmaster",
+          "params": [
+            "id"
+          ],
+          "response_fields": [
+            "analytics_pending",
+            "fanpages_status",
+            "top_creatives",
+            "attribution_link_stats"
+          ]
+        },
+        {
+          "name": "search_creatives",
+          "params": [
+            "webmaster_id",
+            "categories",
+            "sort_by",
+            "limit"
+          ],
+          "response_fields": [
+            "data.total_ads",
+            "pagination.sort_semantics"
+          ]
+        },
+        {
+          "name": "search_ads",
+          "params": [
+            "webmaster_id",
+            "categories",
+            "countries",
+            "country_match",
+            "status_today",
+            "sort_by",
+            "dedupe",
+            "limit"
+          ],
+          "response_fields": [
+            "data.first_seen_date",
+            "data.start_date",
+            "analysis.date_basis"
+          ]
+        },
+        {
+          "name": "get_media",
+          "params": [
+            "entity_type",
+            "ids"
+          ],
+          "response_fields": [
+            "items",
+            "failures"
+          ]
+        }
       ],
       "arguments": [
-        {"name": "network", "title": "Network", "description": "Network name, canonical id or landing domain.", "required": true, "max_length": 200},
-        {"name": "vertical", "title": "Vertical", "description": "Optional advertising vertical.", "max_length": 100},
-        {"name": "country", "title": "Country", "description": "Optional ISO-2 country code.", "max_length": 2},
-        {"name": "output_mode", "title": "Output", "description": "Preferred output mode.", "allowed": ["chat", "markdown", "html"]},
-        {"name": "language", "title": "Language", "description": "BCP-47 output language; defaults to the user's language.", "max_length": 16},
-        {"name": "include_media", "title": "Media", "description": "Whether confirmed media retrieval is allowed.", "allowed": ["false", "true"]}
+        {
+          "name": "network",
+          "title": "Network",
+          "description": "Network name, canonical id or landing domain.",
+          "required": true,
+          "max_length": 200
+        },
+        {
+          "name": "vertical",
+          "title": "Vertical",
+          "description": "Optional advertising vertical.",
+          "max_length": 100
+        },
+        {
+          "name": "country",
+          "title": "Country",
+          "description": "Optional ISO-2 country code.",
+          "max_length": 2
+        },
+        {
+          "name": "output_mode",
+          "title": "Output",
+          "description": "Preferred output mode.",
+          "allowed": [
+            "chat",
+            "markdown",
+            "html"
+          ]
+        },
+        {
+          "name": "language",
+          "title": "Language",
+          "description": "BCP-47 output language; defaults to the user's language.",
+          "max_length": 16
+        },
+        {
+          "name": "include_media",
+          "title": "Media",
+          "description": "Whether confirmed media retrieval is allowed.",
+          "allowed": [
+            "false",
+            "true"
+          ]
+        }
       ]
     },
     {
       "name": "spytrend-website-review",
       "prompt": "spytrend_website_review",
       "title": "Website advertising review",
-      "description": "Review one website or store domain with SpyTrend MCP data: monthly traffic estimate, advertising footprint over time, which advertiser pages run ads to it and its leading creatives, from a database of 1B+ tracked Meta ads. Use when the user gives a domain or URL and wants its traffic, whether and since when it runs ads, who sends paid traffic to it, or how its ad volume changed month by month. Also use when the user mentions \"store spy,\" \"does this site run ads,\" \"how much traffic does this store get,\" \"check this domain: traffic, ads, creatives,\" \"competitor website traffic,\" \"ads that lead to this domain,\" \"is this store ad-driven or organic,\" or pastes a store link asking for advertising research. Always use this instead of guessing when asked about a specific site's ads or traffic. Not for discovering new stores (use spytrend-shop-discovery), whole niches (use spytrend-vertical-intel) or the operation behind the ads (use spytrend-webmaster-overview).",
+      "description": "Review one website or store domain with Spytrend MCP data: monthly traffic estimate, advertising footprint over time, which advertiser pages run ads to it and its leading creatives, from a database of 1B+ tracked Meta ads. Use when the user gives a domain or URL and wants its traffic, whether and since when it runs ads, who sends paid traffic to it, or how its ad volume changed month by month. Also use when the user mentions \"store spy,\" \"does this site run ads,\" \"how much traffic does this store get,\" \"check this domain: traffic, ads, creatives,\" \"competitor website traffic,\" \"ads that lead to this domain,\" \"is this store ad-driven or organic,\" or pastes a store link asking for advertising research. Always use this instead of guessing when asked about a specific site's ads or traffic. Not for discovering new stores (use spytrend-shop-discovery), whole niches (use spytrend-vertical-intel) or the operation behind the ads (use spytrend-webmaster-overview).",
       "input_schema": "schemas/website-review.input.json",
       "tools": [
-        {"name": "get_usage", "response_fields": ["remaining"]},
-        {"name": "search_shops", "params": ["q", "country", "limit"], "response_fields": ["data.domain", "data.traffic_as_of", "data.ads_monthly"]},
-        {"name": "get_shop", "params": ["domain"], "response_fields": ["domain", "traffic_as_of", "ads_monthly", "total_ads"]},
-        {"name": "search_webmasters", "params": ["domain", "countries", "limit"]},
-        {"name": "get_advertiser", "params": ["id"], "response_fields": ["card_status", "total_ads", "active_ads"]},
-        {"name": "search_ads", "params": ["landing_domain", "landing_domain_exact", "country", "date_from", "date_to", "sort_by", "limit"], "response_fields": ["data.same_creative_ads_in_selection", "pagination.total", "pagination.total_status"]},
-        {"name": "get_media", "params": ["entity_type", "ids"], "response_fields": ["items", "failures"]}
+        {
+          "name": "get_usage",
+          "response_fields": [
+            "remaining"
+          ]
+        },
+        {
+          "name": "search_shops",
+          "params": [
+            "q",
+            "country",
+            "limit"
+          ],
+          "response_fields": [
+            "data.domain",
+            "data.traffic_as_of",
+            "data.ads_monthly"
+          ]
+        },
+        {
+          "name": "get_shop",
+          "params": [
+            "domain"
+          ],
+          "response_fields": [
+            "domain",
+            "traffic_as_of",
+            "ads_monthly",
+            "total_ads"
+          ]
+        },
+        {
+          "name": "search_webmasters",
+          "params": [
+            "domain",
+            "countries",
+            "limit"
+          ]
+        },
+        {
+          "name": "get_advertiser",
+          "params": [
+            "id"
+          ],
+          "response_fields": [
+            "card_status",
+            "total_ads",
+            "active_ads"
+          ]
+        },
+        {
+          "name": "search_ads",
+          "params": [
+            "landing_domain",
+            "landing_domain_exact",
+            "country",
+            "date_from",
+            "date_to",
+            "sort_by",
+            "limit"
+          ],
+          "response_fields": [
+            "data.same_creative_ads_in_selection",
+            "pagination.total",
+            "pagination.total_status"
+          ]
+        },
+        {
+          "name": "get_media",
+          "params": [
+            "entity_type",
+            "ids"
+          ],
+          "response_fields": [
+            "items",
+            "failures"
+          ]
+        }
       ],
       "arguments": [
-        {"name": "domain", "title": "Domain", "description": "Website domain without a path.", "required": true, "max_length": 253},
-        {"name": "country", "title": "Country", "description": "Optional ISO-2 country code.", "max_length": 2},
-        {"name": "period_from", "title": "Period start", "description": "Inclusive YYYY-MM-DD start date.", "max_length": 10},
-        {"name": "period_to", "title": "Period end", "description": "Inclusive YYYY-MM-DD end date.", "max_length": 10},
-        {"name": "output_mode", "title": "Output", "description": "Preferred output mode.", "allowed": ["chat", "markdown", "html"]},
-        {"name": "language", "title": "Language", "description": "BCP-47 output language; defaults to the user's language.", "max_length": 16},
-        {"name": "include_media", "title": "Media", "description": "Whether confirmed media retrieval is allowed.", "allowed": ["false", "true"]}
+        {
+          "name": "domain",
+          "title": "Domain",
+          "description": "Website domain without a path.",
+          "required": true,
+          "max_length": 253
+        },
+        {
+          "name": "country",
+          "title": "Country",
+          "description": "Optional ISO-2 country code.",
+          "max_length": 2
+        },
+        {
+          "name": "period_from",
+          "title": "Period start",
+          "description": "Inclusive YYYY-MM-DD start date.",
+          "max_length": 10
+        },
+        {
+          "name": "period_to",
+          "title": "Period end",
+          "description": "Inclusive YYYY-MM-DD end date.",
+          "max_length": 10
+        },
+        {
+          "name": "output_mode",
+          "title": "Output",
+          "description": "Preferred output mode.",
+          "allowed": [
+            "chat",
+            "markdown",
+            "html"
+          ]
+        },
+        {
+          "name": "language",
+          "title": "Language",
+          "description": "BCP-47 output language; defaults to the user's language.",
+          "max_length": 16
+        },
+        {
+          "name": "include_media",
+          "title": "Media",
+          "description": "Whether confirmed media retrieval is allowed.",
+          "allowed": [
+            "false",
+            "true"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "spytrend-domain-audit",
+      "prompt": "spytrend_domain_audit",
+      "title": "Competitor domain audit",
+      "description": "Audit the advertising of a list of competitor websites with Spytrend MCP data: for each landing domain its store profile, how many ads it runs and launched over time, the markets it targets and example live ads, from a database of 1B+ tracked Meta ads. Use when the user gives several competitor domains and wants to compare how they advertise, or names one site and wants its closest competitors found and checked the same way. Also use when the user mentions \"audit these competitor sites,\" \"compare the ads of these domains,\" \"who advertises like this site,\" \"which of my competitors runs the most ads,\" or pastes a list of shop URLs. Not for a single deep review of one website (use website review) or for ranking the top advertiser pages of a vertical (use advertiser overview).",
+      "input_schema": "schemas/domain-audit.input.json",
+      "tools": [
+        {
+          "name": "get_usage",
+          "response_fields": [
+            "remaining"
+          ]
+        },
+        {
+          "name": "find_competitors",
+          "params": [
+            "domain",
+            "include_similar",
+            "limit"
+          ]
+        },
+        {
+          "name": "get_shop",
+          "params": [
+            "domain"
+          ],
+          "response_fields": [
+            "domain",
+            "ads_monthly",
+            "total_ads"
+          ]
+        },
+        {
+          "name": "search_ads",
+          "params": [
+            "landing_domain",
+            "landing_domain_exact",
+            "countries",
+            "country_match",
+            "date_from",
+            "date_to",
+            "status_today",
+            "sort_by",
+            "limit"
+          ],
+          "response_fields": [
+            "pagination.total",
+            "pagination.total_status"
+          ]
+        },
+        {
+          "name": "get_ads_analytics",
+          "params": [
+            "landing_domain",
+            "landing_domain_exact",
+            "countries",
+            "date_from",
+            "date_to",
+            "max_items_per_section"
+          ],
+          "response_fields": [
+            "pending",
+            "total",
+            "total_status",
+            "sections_ready",
+            "countries.available_count",
+            "countries.returned_count",
+            "countries.truncated"
+          ]
+        },
+        {
+          "name": "get_ad",
+          "params": [
+            "id"
+          ]
+        },
+        {
+          "name": "get_ads",
+          "params": [
+            "ids"
+          ]
+        },
+        {
+          "name": "get_media",
+          "params": [
+            "entity_type",
+            "ids"
+          ],
+          "response_fields": [
+            "items",
+            "failures"
+          ]
+        }
+      ],
+      "arguments": [
+        {
+          "name": "domains",
+          "title": "Domains",
+          "description": "Comma-separated competitor domains without paths, up to 25.",
+          "max_length": 2000
+        },
+        {
+          "name": "domain",
+          "title": "Seed domain",
+          "description": "One domain to expand with its closest competitors.",
+          "max_length": 253
+        },
+        {
+          "name": "country",
+          "title": "Country",
+          "description": "Optional ISO-2 country code.",
+          "max_length": 2
+        },
+        {
+          "name": "period_from",
+          "title": "Period start",
+          "description": "Inclusive YYYY-MM-DD start date.",
+          "max_length": 10
+        },
+        {
+          "name": "period_to",
+          "title": "Period end",
+          "description": "Inclusive YYYY-MM-DD end date.",
+          "max_length": 10
+        },
+        {
+          "name": "output_mode",
+          "title": "Output",
+          "description": "Preferred output mode.",
+          "allowed": [
+            "chat",
+            "markdown",
+            "html"
+          ]
+        },
+        {
+          "name": "language",
+          "title": "Language",
+          "description": "BCP-47 output language; defaults to the user's language.",
+          "max_length": 16
+        },
+        {
+          "name": "include_media",
+          "title": "Media",
+          "description": "Whether confirmed media retrieval is allowed.",
+          "allowed": [
+            "false",
+            "true"
+          ]
+        }
       ]
     },
     {
       "name": "spytrend-keyword-search",
       "prompt": "spytrend_keyword_search",
       "title": "Keyword advertising search",
-      "description": "Search and analyze ads matching a keyword or phrase with SpyTrend MCP data, with country breakdowns and exact creative-reuse ranking inside the selection, from a database of 1B+ tracked Meta ads. Works like an ad library search by text when the user does not know who runs the ads. Use when the user wants to find ads mentioning a product, brand, slogan or offer, pull ad examples for a topic, or measure how many ads use a phrase by market. Also use when the user mentions \"facebook ads spy,\" \"ad spy,\" \"find ads with the word X,\" \"ads mentioning a brand,\" \"search the ad library for a phrase,\" \"ad examples for a topic,\" \"which ads use this slogan,\" \"how many ads mention X,\" \"break ads for this query down by country,\" or \"which creatives repeat across these ads.\" Not for a whole vertical (use spytrend-vertical-intel), a known advertiser (use spytrend-advertiser-overview) or a known domain (use spytrend-website-review).",
+      "description": "Search and analyze ads matching a keyword or phrase with Spytrend MCP data, with country breakdowns and exact creative-reuse ranking inside the selection, from a database of 1B+ tracked Meta ads. Works like an ad library search by text when the user does not know who runs the ads. Use when the user wants to find ads mentioning a product, brand, slogan or offer, pull ad examples for a topic, or measure how many ads use a phrase by market. Also use when the user mentions \"facebook ads spy,\" \"ad spy,\" \"find ads with the word X,\" \"ads mentioning a brand,\" \"search the ad library for a phrase,\" \"ad examples for a topic,\" \"which ads use this slogan,\" \"how many ads mention X,\" \"break ads for this query down by country,\" or \"which creatives repeat across these ads.\" Not for a whole vertical (use spytrend-vertical-intel), a known advertiser (use spytrend-advertiser-overview) or a known domain (use spytrend-website-review).",
       "input_schema": "schemas/keyword-search.input.json",
       "tools": [
-        {"name": "get_usage", "response_fields": ["remaining"]},
-        {"name": "search_ads", "params": ["query", "countries", "categories", "date_from", "date_to", "sort_by", "limit"], "response_fields": ["pagination.total", "pagination.total_status", "data.same_creative_ads_in_selection"]},
-        {"name": "get_ads_analytics", "params": ["query", "countries", "categories", "date_from", "date_to", "max_items_per_section"], "response_fields": ["pending", "total", "total_status", "sections_ready", "countries.available_count", "countries.returned_count", "countries.truncated"]},
-        {"name": "get_media", "params": ["entity_type", "ids"], "response_fields": ["items", "failures"]}
+        {
+          "name": "get_usage",
+          "response_fields": [
+            "remaining"
+          ]
+        },
+        {
+          "name": "search_ads",
+          "params": [
+            "query",
+            "countries",
+            "categories",
+            "date_from",
+            "date_to",
+            "sort_by",
+            "limit"
+          ],
+          "response_fields": [
+            "pagination.total",
+            "pagination.total_status",
+            "data.same_creative_ads_in_selection"
+          ]
+        },
+        {
+          "name": "get_ads_analytics",
+          "params": [
+            "query",
+            "countries",
+            "categories",
+            "date_from",
+            "date_to",
+            "max_items_per_section"
+          ],
+          "response_fields": [
+            "pending",
+            "total",
+            "total_status",
+            "sections_ready",
+            "countries.available_count",
+            "countries.returned_count",
+            "countries.truncated"
+          ]
+        },
+        {
+          "name": "get_ad",
+          "params": [
+            "id"
+          ]
+        },
+        {
+          "name": "get_ads",
+          "params": [
+            "ids"
+          ]
+        },
+        {
+          "name": "get_media",
+          "params": [
+            "entity_type",
+            "ids"
+          ],
+          "response_fields": [
+            "items",
+            "failures"
+          ]
+        }
       ],
       "arguments": [
-        {"name": "keyword", "title": "Keyword", "description": "Keyword or short phrase to search.", "required": true, "max_length": 120},
-        {"name": "country", "title": "Country", "description": "Optional ISO-2 country code.", "max_length": 2},
-        {"name": "vertical", "title": "Vertical", "description": "Optional advertising vertical.", "max_length": 100},
-        {"name": "period_from", "title": "Period start", "description": "Inclusive YYYY-MM-DD start date.", "max_length": 10},
-        {"name": "period_to", "title": "Period end", "description": "Inclusive YYYY-MM-DD end date.", "max_length": 10},
-        {"name": "output_mode", "title": "Output", "description": "Preferred output mode.", "allowed": ["chat", "markdown", "html"]},
-        {"name": "language", "title": "Language", "description": "BCP-47 output language; defaults to the user's language.", "max_length": 16},
-        {"name": "include_media", "title": "Media", "description": "Whether confirmed media retrieval is allowed.", "allowed": ["false", "true"]}
+        {
+          "name": "keyword",
+          "title": "Keyword",
+          "description": "Keyword or short phrase to search.",
+          "required": true,
+          "max_length": 120
+        },
+        {
+          "name": "country",
+          "title": "Country",
+          "description": "Optional ISO-2 country code.",
+          "max_length": 2
+        },
+        {
+          "name": "vertical",
+          "title": "Vertical",
+          "description": "Optional advertising vertical.",
+          "max_length": 100
+        },
+        {
+          "name": "period_from",
+          "title": "Period start",
+          "description": "Inclusive YYYY-MM-DD start date.",
+          "max_length": 10
+        },
+        {
+          "name": "period_to",
+          "title": "Period end",
+          "description": "Inclusive YYYY-MM-DD end date.",
+          "max_length": 10
+        },
+        {
+          "name": "output_mode",
+          "title": "Output",
+          "description": "Preferred output mode.",
+          "allowed": [
+            "chat",
+            "markdown",
+            "html"
+          ]
+        },
+        {
+          "name": "language",
+          "title": "Language",
+          "description": "BCP-47 output language; defaults to the user's language.",
+          "max_length": 16
+        },
+        {
+          "name": "include_media",
+          "title": "Media",
+          "description": "Whether confirmed media retrieval is allowed.",
+          "allowed": [
+            "false",
+            "true"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "spytrend-media-export",
+      "prompt": "spytrend_media_export",
+      "title": "Creative media export",
+      "description": "Collect the downloadable media of selected ads or creatives with Spytrend MCP data: image and video file links with thumbnails, gathered in batches of up to 500 per request from a database of 1B+ tracked Meta ads. Use when the user wants the actual creative files of the ads they found, needs a swipe file or a mood board of a niche, a competitor or a keyword, or asks to download the images and videos behind a search. Also use when the user mentions \"download these creatives,\" \"get the video files,\" \"export the images,\" \"build a swipe file,\" or \"save the media of these ads.\" Not for finding or ranking ads (use keyword search or vertical intelligence first) or for metrics about a creative.",
+      "input_schema": "schemas/media-export.input.json",
+      "tools": [
+        {
+          "name": "get_usage",
+          "response_fields": [
+            "remaining"
+          ]
+        },
+        {
+          "name": "search_ads",
+          "params": [
+            "query",
+            "landing_domain",
+            "landing_domain_exact",
+            "categories",
+            "countries",
+            "date_from",
+            "date_to",
+            "media_type",
+            "dedupe",
+            "sort_by",
+            "limit",
+            "cursor"
+          ],
+          "response_fields": [
+            "pagination.total",
+            "pagination.total_status"
+          ]
+        },
+        {
+          "name": "search_creatives",
+          "params": [
+            "categories",
+            "countries",
+            "sort_by",
+            "limit",
+            "cursor"
+          ],
+          "response_fields": [
+            "data.total_ads"
+          ]
+        },
+        {
+          "name": "get_media",
+          "params": [
+            "entity_type",
+            "ids"
+          ],
+          "response_fields": [
+            "items",
+            "failures"
+          ]
+        }
+      ],
+      "arguments": [
+        {
+          "name": "keyword",
+          "title": "Keyword",
+          "description": "Keyword or short phrase to search.",
+          "max_length": 120
+        },
+        {
+          "name": "domain",
+          "title": "Domain",
+          "description": "Website domain without a path.",
+          "max_length": 253
+        },
+        {
+          "name": "vertical",
+          "title": "Vertical",
+          "description": "Optional advertising vertical.",
+          "max_length": 100
+        },
+        {
+          "name": "country",
+          "title": "Country",
+          "description": "Optional ISO-2 country code.",
+          "max_length": 2
+        },
+        {
+          "name": "period_from",
+          "title": "Period start",
+          "description": "Inclusive YYYY-MM-DD start date.",
+          "max_length": 10
+        },
+        {
+          "name": "period_to",
+          "title": "Period end",
+          "description": "Inclusive YYYY-MM-DD end date.",
+          "max_length": 10
+        },
+        {
+          "name": "entity",
+          "title": "Media source",
+          "description": "Collect media of ads or of creative families.",
+          "allowed": [
+            "ad",
+            "creo"
+          ]
+        },
+        {
+          "name": "max_items",
+          "title": "Files",
+          "description": "Most files to collect: 20, 100 or 500.",
+          "allowed": [
+            "20",
+            "100",
+            "500"
+          ]
+        },
+        {
+          "name": "output_mode",
+          "title": "Output",
+          "description": "Preferred output mode.",
+          "allowed": [
+            "chat",
+            "markdown",
+            "html"
+          ]
+        },
+        {
+          "name": "language",
+          "title": "Language",
+          "description": "BCP-47 output language; defaults to the user's language.",
+          "max_length": 16
+        }
       ]
     },
     {
       "name": "spytrend-shop-discovery",
       "prompt": "spytrend_shop_discovery",
       "title": "Shop discovery",
-      "description": "Discover store domains by traffic, qualified growth and advertising activity with SpyTrend MCP data, then inspect a bounded set of leading stores' ads and advertisers, from a database of 1B+ tracked Meta ads. Use when the user wants to find growing e-commerce or dropshipping stores, see which shops advertise most in a niche or country, run product research through stores that are taking off, or scout new stores that just started running heavy ads. Also use when the user mentions \"shop spy,\" \"fast-growing Shopify stores,\" \"trending stores,\" \"find winning products,\" \"product research,\" \"dropshipping stores with the most traffic,\" \"stores scaling their ads,\" \"top stores by advertising activity,\" or \"which shops grew fastest.\" Not for one known domain (use spytrend-website-review) and not for advertiser rankings without stores (use spytrend-advertiser-overview).",
+      "description": "Discover store domains by traffic, qualified growth and advertising activity with Spytrend MCP data, then inspect a bounded set of leading stores' ads and advertisers, from a database of 1B+ tracked Meta ads. Use when the user wants to find growing e-commerce or dropshipping stores, see which shops advertise most in a niche or country, run product research through stores that are taking off, or scout new stores that just started running heavy ads. Also use when the user mentions \"shop spy,\" \"fast-growing Shopify stores,\" \"trending stores,\" \"find winning products,\" \"product research,\" \"dropshipping stores with the most traffic,\" \"stores scaling their ads,\" \"top stores by advertising activity,\" or \"which shops grew fastest.\" Not for one known domain (use spytrend-website-review) and not for advertiser rankings without stores (use spytrend-advertiser-overview).",
       "input_schema": "schemas/shop-discovery.input.json",
       "tools": [
-        {"name": "get_usage", "response_fields": ["remaining"]},
-        {"name": "search_shops", "params": ["ai_category", "country", "platform", "sort_by", "exclude_infrastructure", "offset", "limit"], "response_fields": ["data.domain", "data.traffic_as_of", "data.ads_monthly", "total", "has_more"]},
-        {"name": "search_ads", "params": ["landing_domain", "landing_domain_exact", "date_from", "date_to", "sort_by", "limit"], "response_fields": ["data.same_creative_ads_in_selection", "pagination.total", "pagination.total_status"]},
-        {"name": "get_advertiser", "params": ["id"], "response_fields": ["card_status", "total_ads", "active_ads"]},
-        {"name": "search_webmasters", "params": ["domain", "limit"], "response_fields": ["pagination.total", "pagination.total_status"]},
-        {"name": "get_media", "params": ["entity_type", "ids"], "response_fields": ["items", "failures"]}
+        {
+          "name": "get_usage",
+          "response_fields": [
+            "remaining"
+          ]
+        },
+        {
+          "name": "search_shops",
+          "params": [
+            "ai_category",
+            "country",
+            "platform",
+            "sort_by",
+            "exclude_infrastructure",
+            "offset",
+            "limit"
+          ],
+          "response_fields": [
+            "data.domain",
+            "data.traffic_as_of",
+            "data.ads_monthly",
+            "total",
+            "has_more"
+          ]
+        },
+        {
+          "name": "search_ads",
+          "params": [
+            "landing_domain",
+            "landing_domain_exact",
+            "date_from",
+            "date_to",
+            "sort_by",
+            "limit"
+          ],
+          "response_fields": [
+            "data.same_creative_ads_in_selection",
+            "pagination.total",
+            "pagination.total_status"
+          ]
+        },
+        {
+          "name": "get_advertiser",
+          "params": [
+            "id"
+          ],
+          "response_fields": [
+            "card_status",
+            "total_ads",
+            "active_ads"
+          ]
+        },
+        {
+          "name": "search_webmasters",
+          "params": [
+            "domain",
+            "limit"
+          ],
+          "response_fields": [
+            "pagination.total",
+            "pagination.total_status"
+          ]
+        },
+        {
+          "name": "get_media",
+          "params": [
+            "entity_type",
+            "ids"
+          ],
+          "response_fields": [
+            "items",
+            "failures"
+          ]
+        }
       ],
       "arguments": [
-        {"name": "vertical", "title": "Vertical", "description": "Optional advertising vertical.", "max_length": 100},
-        {"name": "country", "title": "Country", "description": "Optional ISO-2 country code.", "max_length": 2},
-        {"name": "platform", "title": "Platform", "description": "Store platform or any.", "max_length": 80},
-        {"name": "output_mode", "title": "Output", "description": "Preferred output mode.", "allowed": ["chat", "markdown", "html"]},
-        {"name": "language", "title": "Language", "description": "BCP-47 output language; defaults to the user's language.", "max_length": 16},
-        {"name": "include_media", "title": "Media", "description": "Whether confirmed media retrieval is allowed.", "allowed": ["false", "true"]}
+        {
+          "name": "vertical",
+          "title": "Vertical",
+          "description": "Optional advertising vertical.",
+          "max_length": 100
+        },
+        {
+          "name": "country",
+          "title": "Country",
+          "description": "Optional ISO-2 country code.",
+          "max_length": 2
+        },
+        {
+          "name": "platform",
+          "title": "Platform",
+          "description": "Store platform or any.",
+          "max_length": 80
+        },
+        {
+          "name": "output_mode",
+          "title": "Output",
+          "description": "Preferred output mode.",
+          "allowed": [
+            "chat",
+            "markdown",
+            "html"
+          ]
+        },
+        {
+          "name": "language",
+          "title": "Language",
+          "description": "BCP-47 output language; defaults to the user's language.",
+          "max_length": 16
+        },
+        {
+          "name": "include_media",
+          "title": "Media",
+          "description": "Whether confirmed media retrieval is allowed.",
+          "allowed": [
+            "false",
+            "true"
+          ]
+        }
       ]
+    },
+    {
+      "name": "spytrend-startup-research",
+      "prompt": "spytrend_startup_research",
+      "title": "Startup research",
+      "description": "Research funded companies with Spytrend Startups data: a company profile with funding rounds, revenue and valuation figures, team size, website traffic and ads; a side-by-side comparison of 2 to 4 companies; and a lookup for a company the catalog does not show yet. Requires the Startups Business plan; billed in Startups objects, priced with the free estimate_cost before every paid call. Use when the user names a startup or a company domain and wants its funding, investors, traction or ads, or wants companies compared. Triggers: \"profile this startup\", \"how much has X raised\", \"compare these startups\"; RU «профиль стартапа», «сравни стартапы». Not for advertising research without a company in mind (use spytrend-vertical-intel) and not for one website's traffic and ads alone (use spytrend-website-review).",
+      "input_schema": "schemas/startup-research.input.json",
+      "tools": [
+        {
+          "name": "get_usage",
+          "response_fields": [
+            "remaining"
+          ]
+        },
+        {
+          "name": "search_startups",
+          "params": [
+            "q",
+            "domains",
+            "country",
+            "limit"
+          ],
+          "response_fields": [
+            "data",
+            "total",
+            "has_more",
+            "returned_records",
+            "objects_charged",
+            "objects_remaining"
+          ]
+        },
+        {
+          "name": "get_startup",
+          "params": [
+            "domain",
+            "include",
+            "limit"
+          ],
+          "response_fields": [
+            "data",
+            "included.people",
+            "objects_charged",
+            "objects_remaining",
+            "charge_notice"
+          ]
+        },
+        {
+          "name": "compare_startups",
+          "params": [
+            "domains",
+            "include_cards"
+          ],
+          "response_fields": [
+            "companies.domain",
+            "companies.status",
+            "fields.field",
+            "fields.values.value",
+            "fields.values.status",
+            "fields.values.quality",
+            "fields.highest",
+            "note",
+            "objects_charged",
+            "objects_remaining"
+          ]
+        },
+        {
+          "name": "lookup_startup",
+          "params": [
+            "q",
+            "country"
+          ],
+          "response_fields": [
+            "status",
+            "data.domain",
+            "data.company",
+            "data.options",
+            "data.retry_at",
+            "objects_charged",
+            "objects_remaining"
+          ]
+        },
+        {
+          "name": "search_startup_news",
+          "params": [
+            "domain",
+            "since",
+            "until",
+            "limit"
+          ],
+          "response_fields": [
+            "data",
+            "has_more",
+            "returned_records",
+            "objects_charged",
+            "objects_remaining"
+          ]
+        },
+        {
+          "name": "get_startup_ads",
+          "params": [
+            "domain",
+            "source",
+            "limit",
+            "cursor"
+          ],
+          "response_fields": [
+            "source",
+            "data",
+            "tiktok_data",
+            "next_cursor",
+            "has_more",
+            "returned_records",
+            "objects_charged",
+            "objects_remaining"
+          ]
+        }
+      ],
+      "arguments": [
+        {
+          "name": "mode",
+          "title": "Mode",
+          "description": "Profile one company, compare 2–4, or look up a company outside the catalog.",
+          "required": true,
+          "allowed": [
+            "profile",
+            "compare",
+            "lookup"
+          ]
+        },
+        {
+          "name": "company",
+          "title": "Company",
+          "description": "Company name, domain or website URL.",
+          "max_length": 200
+        },
+        {
+          "name": "companies",
+          "title": "Companies",
+          "description": "Comma-separated list of 2 to 4 company domains to compare.",
+          "max_length": 1100
+        },
+        {
+          "name": "country",
+          "title": "Country",
+          "description": "Optional ISO-2 country code of the company.",
+          "max_length": 2
+        },
+        {
+          "name": "include_people",
+          "title": "Team",
+          "description": "Whether public team members are added to a profile.",
+          "allowed": [
+            "false",
+            "true"
+          ]
+        },
+        {
+          "name": "output_mode",
+          "title": "Output",
+          "description": "Preferred output mode.",
+          "allowed": [
+            "chat",
+            "markdown",
+            "html"
+          ]
+        },
+        {
+          "name": "language",
+          "title": "Language",
+          "description": "BCP-47 output language; defaults to the user's language.",
+          "max_length": 16
+        }
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "path": "contract.md",
+      "mime_type": "text/markdown; charset=utf-8",
+      "size": 7283,
+      "sha256": "4d7b5bf75b958bd079cfa91725641f114d200b70a238ead00433394d7dbaeca3",
+      "uri": "spytrend://skills/v1.2.0/contract.md"
+    },
+    {
+      "path": "schemas/advertiser-overview.input.json",
+      "mime_type": "application/json; charset=utf-8",
+      "size": 654,
+      "sha256": "3d699b67385354108027ee0c46ddc7ead768300715c28957045d2e70df978c5c",
+      "uri": "spytrend://skills/v1.2.0/schemas/advertiser-overview.input.json"
+    },
+    {
+      "path": "schemas/domain-audit.input.json",
+      "mime_type": "application/json; charset=utf-8",
+      "size": 786,
+      "sha256": "69e3226927d243c75d132b86e91a5fc6335f614634fe10597d09fb01a6041964",
+      "uri": "spytrend://skills/v1.2.0/schemas/domain-audit.input.json"
+    },
+    {
+      "path": "schemas/keyword-search.input.json",
+      "mime_type": "application/json; charset=utf-8",
+      "size": 732,
+      "sha256": "bc36ee24ae2587a5a01cf3c9da8e8a2a5d77b90c71b64737b065991f41370db5",
+      "uri": "spytrend://skills/v1.2.0/schemas/keyword-search.input.json"
+    },
+    {
+      "path": "schemas/media-export.input.json",
+      "mime_type": "application/json; charset=utf-8",
+      "size": 939,
+      "sha256": "c4b32aa0849574bf7ec743cc9cf1f321171cd62b5957a3bbe1201bc9c6c846fe",
+      "uri": "spytrend://skills/v1.2.0/schemas/media-export.input.json"
+    },
+    {
+      "path": "schemas/report.schema.json",
+      "mime_type": "application/json; charset=utf-8",
+      "size": 2376,
+      "sha256": "0d1333decfc29791c11322c5ec4509740667a3962c8a018e41184229dd6f6bb5",
+      "uri": "spytrend://skills/v1.2.0/schemas/report.schema.json"
+    },
+    {
+      "path": "schemas/shop-discovery.input.json",
+      "mime_type": "application/json; charset=utf-8",
+      "size": 645,
+      "sha256": "1903c1bf4a491c5aa3a811aa5b19aecdfc8d4a79ce000579ea60a4cdf83067fe",
+      "uri": "spytrend://skills/v1.2.0/schemas/shop-discovery.input.json"
+    },
+    {
+      "path": "schemas/startup-research.input.json",
+      "mime_type": "application/json; charset=utf-8",
+      "size": 710,
+      "sha256": "6ee26a9fc3e158f3691b5f3818bcd5f80620fbb6837e2b0b5813a611402a2114",
+      "uri": "spytrend://skills/v1.2.0/schemas/startup-research.input.json"
+    },
+    {
+      "path": "schemas/vertical-intel.input.json",
+      "mime_type": "application/json; charset=utf-8",
+      "size": 783,
+      "sha256": "7d1895d34716b3e616c1d0426ba0cdac5b9b3ac4c01d3ffcf8ddd3ec6ee74797",
+      "uri": "spytrend://skills/v1.2.0/schemas/vertical-intel.input.json"
+    },
+    {
+      "path": "schemas/webmaster-overview.input.json",
+      "mime_type": "application/json; charset=utf-8",
+      "size": 620,
+      "sha256": "807865c963c95df93a3e2947ad8247334dcd89cbe9a39540df3e2bce30830fb3",
+      "uri": "spytrend://skills/v1.2.0/schemas/webmaster-overview.input.json"
+    },
+    {
+      "path": "schemas/website-review.input.json",
+      "mime_type": "application/json; charset=utf-8",
+      "size": 676,
+      "sha256": "6b7bd99fcbd982ce64a6ef5ec7f750b19ac6f41c16869a4aac39bf672c264d4f",
+      "uri": "spytrend://skills/v1.2.0/schemas/website-review.input.json"
+    },
+    {
+      "path": "scripts/render_report.py",
+      "mime_type": "text/x-python; charset=utf-8",
+      "size": 12642,
+      "sha256": "31dc31e9efcf6a9db61e626c130e5fae8d565597e2bbdf2c1c4b1f3b678b91fd",
+      "uri": "spytrend://skills/v1.2.0/scripts/render_report.py"
+    },
+    {
+      "path": "spytrend-advertiser-overview/SKILL.md",
+      "mime_type": "text/markdown; charset=utf-8",
+      "size": 5741,
+      "sha256": "3d0c692852666f1bc345153b43c1ce15ea87e3cbb856117edd1dd8f116934209",
+      "uri": "spytrend://skills/v1.2.0/spytrend-advertiser-overview/SKILL.md"
+    },
+    {
+      "path": "spytrend-advertiser-overview/agents/openai.yaml",
+      "mime_type": "application/yaml; charset=utf-8",
+      "size": 528,
+      "sha256": "2355b9d3ccdab65af315cef923faf26016c041b55cad3caa7024377100b435b7",
+      "uri": "spytrend://skills/v1.2.0/spytrend-advertiser-overview/agents/openai.yaml"
+    },
+    {
+      "path": "spytrend-advertiser-overview/references/report-template.html",
+      "mime_type": "text/html; charset=utf-8",
+      "size": 817,
+      "sha256": "bf239f7cdcf12a167746edefaa576d095b93eed3c0723cb0e9620fba10ffb6ac",
+      "uri": "spytrend://skills/v1.2.0/spytrend-advertiser-overview/references/report-template.html"
+    },
+    {
+      "path": "spytrend-advertiser-overview/references/report-template.md",
+      "mime_type": "text/markdown; charset=utf-8",
+      "size": 205,
+      "sha256": "6731f78a0a6366ad226c40e71b50f211631810c9cc3ee7e91b96f5dd21c79b65",
+      "uri": "spytrend://skills/v1.2.0/spytrend-advertiser-overview/references/report-template.md"
+    },
+    {
+      "path": "spytrend-advertiser-overview/references/spytrend-contract.md",
+      "mime_type": "text/markdown; charset=utf-8",
+      "size": 7283,
+      "sha256": "4d7b5bf75b958bd079cfa91725641f114d200b70a238ead00433394d7dbaeca3",
+      "uri": "spytrend://skills/v1.2.0/spytrend-advertiser-overview/references/spytrend-contract.md",
+      "generated": true
+    },
+    {
+      "path": "spytrend-domain-audit/SKILL.md",
+      "mime_type": "text/markdown; charset=utf-8",
+      "size": 3556,
+      "sha256": "dd6ee10b86f565f35dce6e22638ffa8f33c95173a340fbcb33ef2bde05febe08",
+      "uri": "spytrend://skills/v1.2.0/spytrend-domain-audit/SKILL.md"
+    },
+    {
+      "path": "spytrend-domain-audit/agents/openai.yaml",
+      "mime_type": "application/yaml; charset=utf-8",
+      "size": 527,
+      "sha256": "3cab1ee777de04c2698fea4d84d8f34e9480c78bf433e466b3c1e8ec042018ed",
+      "uri": "spytrend://skills/v1.2.0/spytrend-domain-audit/agents/openai.yaml"
+    },
+    {
+      "path": "spytrend-domain-audit/references/report-template.html",
+      "mime_type": "text/html; charset=utf-8",
+      "size": 797,
+      "sha256": "d64881dd04428235fba06e20f22ac9b6a5925dc3a7890c4f8fade89402fc0f37",
+      "uri": "spytrend://skills/v1.2.0/spytrend-domain-audit/references/report-template.html"
+    },
+    {
+      "path": "spytrend-domain-audit/references/report-template.md",
+      "mime_type": "text/markdown; charset=utf-8",
+      "size": 185,
+      "sha256": "cb9ea5f50a152ef805ab9203a28f647c61c0340b5fe1e411c035962576ac210a",
+      "uri": "spytrend://skills/v1.2.0/spytrend-domain-audit/references/report-template.md"
+    },
+    {
+      "path": "spytrend-domain-audit/references/spytrend-contract.md",
+      "mime_type": "text/markdown; charset=utf-8",
+      "size": 7283,
+      "sha256": "4d7b5bf75b958bd079cfa91725641f114d200b70a238ead00433394d7dbaeca3",
+      "uri": "spytrend://skills/v1.2.0/spytrend-domain-audit/references/spytrend-contract.md",
+      "generated": true
+    },
+    {
+      "path": "spytrend-keyword-search/SKILL.md",
+      "mime_type": "text/markdown; charset=utf-8",
+      "size": 5056,
+      "sha256": "16b7866d602294f7305566b2d5bbd72a6d8661195b4fc8751dc1ddab408035af",
+      "uri": "spytrend://skills/v1.2.0/spytrend-keyword-search/SKILL.md"
+    },
+    {
+      "path": "spytrend-keyword-search/agents/openai.yaml",
+      "mime_type": "application/yaml; charset=utf-8",
+      "size": 521,
+      "sha256": "1e73b67a7ccf838b88ec1542427b01fdda9fc41bdbe5d6ff7c9725dc5100f29f",
+      "uri": "spytrend://skills/v1.2.0/spytrend-keyword-search/agents/openai.yaml"
+    },
+    {
+      "path": "spytrend-keyword-search/references/report-template.html",
+      "mime_type": "text/html; charset=utf-8",
+      "size": 810,
+      "sha256": "c8562d023083a0641f487da33c574d7d3dfcc1142889c38674d8bbfbdd6a9c73",
+      "uri": "spytrend://skills/v1.2.0/spytrend-keyword-search/references/report-template.html"
+    },
+    {
+      "path": "spytrend-keyword-search/references/report-template.md",
+      "mime_type": "text/markdown; charset=utf-8",
+      "size": 198,
+      "sha256": "00ea9492917579f6f8930229167de54bad11bae4987c529dfc514e3fc0f8f679",
+      "uri": "spytrend://skills/v1.2.0/spytrend-keyword-search/references/report-template.md"
+    },
+    {
+      "path": "spytrend-keyword-search/references/spytrend-contract.md",
+      "mime_type": "text/markdown; charset=utf-8",
+      "size": 7283,
+      "sha256": "4d7b5bf75b958bd079cfa91725641f114d200b70a238ead00433394d7dbaeca3",
+      "uri": "spytrend://skills/v1.2.0/spytrend-keyword-search/references/spytrend-contract.md",
+      "generated": true
+    },
+    {
+      "path": "spytrend-media-export/SKILL.md",
+      "mime_type": "text/markdown; charset=utf-8",
+      "size": 2998,
+      "sha256": "bbf30217704b4748381a428e5296df8c2421902b3640f4f42ca07aa5c1ad6f1f",
+      "uri": "spytrend://skills/v1.2.0/spytrend-media-export/SKILL.md"
+    },
+    {
+      "path": "spytrend-media-export/agents/openai.yaml",
+      "mime_type": "application/yaml; charset=utf-8",
+      "size": 490,
+      "sha256": "d70ce46b541614b0f272725305e31b66092978f237fd3aadd179b17a39eac08a",
+      "uri": "spytrend://skills/v1.2.0/spytrend-media-export/agents/openai.yaml"
+    },
+    {
+      "path": "spytrend-media-export/references/report-template.html",
+      "mime_type": "text/html; charset=utf-8",
+      "size": 796,
+      "sha256": "2d0ea64bdcd08be31c3e783a95803427f725ccabb16abc4d00ddc01a556c313f",
+      "uri": "spytrend://skills/v1.2.0/spytrend-media-export/references/report-template.html"
+    },
+    {
+      "path": "spytrend-media-export/references/report-template.md",
+      "mime_type": "text/markdown; charset=utf-8",
+      "size": 184,
+      "sha256": "e03c9386829cca3f9c4693102e0f5510d20abdd0f7415e91550408cedb7b2961",
+      "uri": "spytrend://skills/v1.2.0/spytrend-media-export/references/report-template.md"
+    },
+    {
+      "path": "spytrend-media-export/references/spytrend-contract.md",
+      "mime_type": "text/markdown; charset=utf-8",
+      "size": 7283,
+      "sha256": "4d7b5bf75b958bd079cfa91725641f114d200b70a238ead00433394d7dbaeca3",
+      "uri": "spytrend://skills/v1.2.0/spytrend-media-export/references/spytrend-contract.md",
+      "generated": true
+    },
+    {
+      "path": "spytrend-shop-discovery/SKILL.md",
+      "mime_type": "text/markdown; charset=utf-8",
+      "size": 4785,
+      "sha256": "9a9c8e068989b4e0b9977999454c909a3f9755f3445c03463d7ea31800f40348",
+      "uri": "spytrend://skills/v1.2.0/spytrend-shop-discovery/SKILL.md"
+    },
+    {
+      "path": "spytrend-shop-discovery/agents/openai.yaml",
+      "mime_type": "application/yaml; charset=utf-8",
+      "size": 500,
+      "sha256": "5567fa5163a2287d415113ed70650e2e66f60f7e9c17237a0875e4959309a1a0",
+      "uri": "spytrend://skills/v1.2.0/spytrend-shop-discovery/agents/openai.yaml"
+    },
+    {
+      "path": "spytrend-shop-discovery/references/report-template.html",
+      "mime_type": "text/html; charset=utf-8",
+      "size": 814,
+      "sha256": "3f64879d066cf3453cab0eeab75a1ccb19d2ef0e097f5d096d9a55a699f9959f",
+      "uri": "spytrend://skills/v1.2.0/spytrend-shop-discovery/references/report-template.html"
+    },
+    {
+      "path": "spytrend-shop-discovery/references/report-template.md",
+      "mime_type": "text/markdown; charset=utf-8",
+      "size": 202,
+      "sha256": "c0964c3c074176eda948ff7fb5b9489926593cb64a8bc88d221b5ee2073c5657",
+      "uri": "spytrend://skills/v1.2.0/spytrend-shop-discovery/references/report-template.md"
+    },
+    {
+      "path": "spytrend-shop-discovery/references/spytrend-contract.md",
+      "mime_type": "text/markdown; charset=utf-8",
+      "size": 7283,
+      "sha256": "4d7b5bf75b958bd079cfa91725641f114d200b70a238ead00433394d7dbaeca3",
+      "uri": "spytrend://skills/v1.2.0/spytrend-shop-discovery/references/spytrend-contract.md",
+      "generated": true
+    },
+    {
+      "path": "spytrend-startup-research/SKILL.md",
+      "mime_type": "text/markdown; charset=utf-8",
+      "size": 7479,
+      "sha256": "0bd9c2baf84bf000e5312e757a6e3c7f70d542779dbd297c19475c48f7c8c717",
+      "uri": "spytrend://skills/v1.2.0/spytrend-startup-research/SKILL.md"
+    },
+    {
+      "path": "spytrend-startup-research/agents/openai.yaml",
+      "mime_type": "application/yaml; charset=utf-8",
+      "size": 507,
+      "sha256": "903bfa3a8030fa8aee4b64e8ca18f63c6d839e454c37a30a66e750f69c65500b",
+      "uri": "spytrend://skills/v1.2.0/spytrend-startup-research/agents/openai.yaml"
+    },
+    {
+      "path": "spytrend-startup-research/references/report-template.html",
+      "mime_type": "text/html; charset=utf-8",
+      "size": 807,
+      "sha256": "a8b6912e2735668724002f46ff119c22539f97ce606852d0aa6064d3480c400d",
+      "uri": "spytrend://skills/v1.2.0/spytrend-startup-research/references/report-template.html"
+    },
+    {
+      "path": "spytrend-startup-research/references/report-template.md",
+      "mime_type": "text/markdown; charset=utf-8",
+      "size": 195,
+      "sha256": "cbe6dce1d7e1155bb1d93f29ea848d203551ec1bef45ebcd36d266f605f9c3e5",
+      "uri": "spytrend://skills/v1.2.0/spytrend-startup-research/references/report-template.md"
+    },
+    {
+      "path": "spytrend-startup-research/references/spytrend-contract.md",
+      "mime_type": "text/markdown; charset=utf-8",
+      "size": 7283,
+      "sha256": "4d7b5bf75b958bd079cfa91725641f114d200b70a238ead00433394d7dbaeca3",
+      "uri": "spytrend://skills/v1.2.0/spytrend-startup-research/references/spytrend-contract.md",
+      "generated": true
+    },
+    {
+      "path": "spytrend-vertical-intel/SKILL.md",
+      "mime_type": "text/markdown; charset=utf-8",
+      "size": 6890,
+      "sha256": "63a87d9e0cd27a98c569762e05b4cd294408a4306605727f010ac93cd2f1ed3e",
+      "uri": "spytrend://skills/v1.2.0/spytrend-vertical-intel/SKILL.md"
+    },
+    {
+      "path": "spytrend-vertical-intel/agents/openai.yaml",
+      "mime_type": "application/yaml; charset=utf-8",
+      "size": 534,
+      "sha256": "2908396437ffc92fda2009a73b5f7c34fc14853a1bfd5a65842e08fe40238111",
+      "uri": "spytrend://skills/v1.2.0/spytrend-vertical-intel/agents/openai.yaml"
+    },
+    {
+      "path": "spytrend-vertical-intel/references/report-template.html",
+      "mime_type": "text/html; charset=utf-8",
+      "size": 800,
+      "sha256": "576ca7e1b4c0d20456ffcb0ed922a0900993c30eb2cd0360121f3abda9ed250b",
+      "uri": "spytrend://skills/v1.2.0/spytrend-vertical-intel/references/report-template.html"
+    },
+    {
+      "path": "spytrend-vertical-intel/references/report-template.md",
+      "mime_type": "text/markdown; charset=utf-8",
+      "size": 188,
+      "sha256": "e2fd857ea327259735de6973718f28c7e87f24836c4d7f622af4e6ef1d019c23",
+      "uri": "spytrend://skills/v1.2.0/spytrend-vertical-intel/references/report-template.md"
+    },
+    {
+      "path": "spytrend-vertical-intel/references/spytrend-contract.md",
+      "mime_type": "text/markdown; charset=utf-8",
+      "size": 7283,
+      "sha256": "4d7b5bf75b958bd079cfa91725641f114d200b70a238ead00433394d7dbaeca3",
+      "uri": "spytrend://skills/v1.2.0/spytrend-vertical-intel/references/spytrend-contract.md",
+      "generated": true
+    },
+    {
+      "path": "spytrend-webmaster-overview/SKILL.md",
+      "mime_type": "text/markdown; charset=utf-8",
+      "size": 4280,
+      "sha256": "2213887319c8fe1989f6d6027e973135d949620ad2b021d1c5a4526fff50c621",
+      "uri": "spytrend://skills/v1.2.0/spytrend-webmaster-overview/SKILL.md"
+    },
+    {
+      "path": "spytrend-webmaster-overview/agents/openai.yaml",
+      "mime_type": "application/yaml; charset=utf-8",
+      "size": 500,
+      "sha256": "f44faa0c01d5b244dcdc83f61b0ca9298fc5b52f1ae47929657868e5d03cfb57",
+      "uri": "spytrend://skills/v1.2.0/spytrend-webmaster-overview/agents/openai.yaml"
+    },
+    {
+      "path": "spytrend-webmaster-overview/references/report-template.html",
+      "mime_type": "text/html; charset=utf-8",
+      "size": 800,
+      "sha256": "16257c4d9587e061c39e4fa8a1100368562c4f9e97b07a9bc9ae7cd58eb2044d",
+      "uri": "spytrend://skills/v1.2.0/spytrend-webmaster-overview/references/report-template.html"
+    },
+    {
+      "path": "spytrend-webmaster-overview/references/report-template.md",
+      "mime_type": "text/markdown; charset=utf-8",
+      "size": 188,
+      "sha256": "9b86ded825dce1f675de7fdbd78e73bac8194fb5e5600255f1537115ff215cd7",
+      "uri": "spytrend://skills/v1.2.0/spytrend-webmaster-overview/references/report-template.md"
+    },
+    {
+      "path": "spytrend-webmaster-overview/references/spytrend-contract.md",
+      "mime_type": "text/markdown; charset=utf-8",
+      "size": 7283,
+      "sha256": "4d7b5bf75b958bd079cfa91725641f114d200b70a238ead00433394d7dbaeca3",
+      "uri": "spytrend://skills/v1.2.0/spytrend-webmaster-overview/references/spytrend-contract.md",
+      "generated": true
+    },
+    {
+      "path": "spytrend-website-review/SKILL.md",
+      "mime_type": "text/markdown; charset=utf-8",
+      "size": 5229,
+      "sha256": "271cf30de193dbb2f7a413c0b116780a97989781961acdf930597faec7d81f70",
+      "uri": "spytrend://skills/v1.2.0/spytrend-website-review/SKILL.md"
+    },
+    {
+      "path": "spytrend-website-review/agents/openai.yaml",
+      "mime_type": "application/yaml; charset=utf-8",
+      "size": 519,
+      "sha256": "81594189322c5c822f8e285629d7c26ed890e06148bf1ce42c16e296997c50dc",
+      "uri": "spytrend://skills/v1.2.0/spytrend-website-review/agents/openai.yaml"
+    },
+    {
+      "path": "spytrend-website-review/references/report-template.html",
+      "mime_type": "text/html; charset=utf-8",
+      "size": 818,
+      "sha256": "46f4ed83fbeb90274926fad2dd984c701844fe771eabea1dfc51d2266b043f9e",
+      "uri": "spytrend://skills/v1.2.0/spytrend-website-review/references/report-template.html"
+    },
+    {
+      "path": "spytrend-website-review/references/report-template.md",
+      "mime_type": "text/markdown; charset=utf-8",
+      "size": 206,
+      "sha256": "f86238617a3c38adce879896e7a56a4cec93267d62778f36f1a277e0d74e7b98",
+      "uri": "spytrend://skills/v1.2.0/spytrend-website-review/references/report-template.md"
+    },
+    {
+      "path": "spytrend-website-review/references/spytrend-contract.md",
+      "mime_type": "text/markdown; charset=utf-8",
+      "size": 7283,
+      "sha256": "4d7b5bf75b958bd079cfa91725641f114d200b70a238ead00433394d7dbaeca3",
+      "uri": "spytrend://skills/v1.2.0/spytrend-website-review/references/spytrend-contract.md",
+      "generated": true
     }
   ]
 }

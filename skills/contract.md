@@ -1,4 +1,4 @@
-# SpyTrend public workflow contract
+# Spytrend public workflow contract
 
 This contract applies to every skill in this pack. The live MCP tool list and
 the fields returned by each call are authoritative when they differ from a
@@ -25,11 +25,53 @@ user is communicating. Supply translated fixed labels to the renderer.
    required before attributing a before/after balance change to this workflow.
    Otherwise report the sum of per-call costs returned by this run.
 
+## Call discipline
+
+1. Read `get_usage` once per session. Read it again only after a refusal or
+   when the user asks; never between data calls.
+2. When `estimate_cost` is listed, call it once for each distinct planned paid
+   call and tell the user its maximum debit. Do not re-estimate an identical
+   call.
+3. An identical call (same tool, same arguments) within 60 seconds returns
+   nothing new. Reuse the previous result.
+4. `search_ads` rows already carry the card fields: title, text length, landing
+   domain, status, geos, activity, advertiser, category, media type, media count
+   and opening price. Open an ad only when the user needs its full text or
+   media. To open several, call `get_ads` with up to 50 ids per call when it is
+   listed; call `get_ad` one by one only for a few ads.
+5. Pass every market in `countries` and every category in `categories` in one
+   call. Do not repeat a call that changes one value at a time. A filter that
+   takes one value (`query`, `landing_domain`, `page_id`) needs one call per
+   value: state the list first and stop once the answer is clear.
+6. For media, collect the ids first and call `get_media` with up to 500 ids per
+   call. Opened ads already include their media; do not fetch it again.
+7. Follow `pagination.next_cursor` only while the user needs more rows.
+
+## Refusals and limits
+
+Branch on `structuredContent.error.kind` and `retryable`.
+
+- `rate_limited`: wait at least `retry_after_seconds` before the next call of
+  any tool. If the next call is refused again, double the wait. After three
+  refusals in a row, stop and tell the user.
+- `quota_exceeded` (for example code `quota_exhausted`) is not retryable. Stop
+  all data calls, tell the user what the refusal says and where to extend the
+  plan. Do not retry and do not switch tools to get around it.
+- A refusal or notice that the account is being slowed down, or that further
+  calls may block it: stop all data calls at once and tell the user. Continuing
+  gets the account blocked. Resume only when the user asks, at a slower pace.
+- `permission_denied` or a blocked account: report it; retrying will not help.
+- `temporarily_unavailable`: retry once after `retry_after_seconds` or a short
+  pause, then report the section as unavailable.
+- `invalid_argument`: fix the arguments; never resend them unchanged.
+- `pending=true` with `retry_after_seconds`: re-issue the identical call only
+  after that delay, at most three times, then render the ready sections.
+
 ## Dates and periods
 
 - Inspect the response's period-axis field before naming a date or count.
 - A Facebook launch date is a platform launch date. A first-discovered date is
-  when SpyTrend first observed the ad. They are different clocks and must not be
+  when Spytrend first observed the ad. They are different clocks and must not be
   reconciled as if they were equal.
 - Inclusive date windows must use concrete `YYYY-MM-DD` values. Compute relative
   dates before the call; do not send phrases such as "last month".

@@ -1,0 +1,13 @@
+interface:
+  display_name: "Spytrend Competitor Domain Audit"
+  short_description: "Compare competitor sites: ads, markets, shop profile"
+  default_prompt: "Use $spytrend-domain-audit to compare the ads of shop-a.com, shop-b.com and shop-c.com in Germany over the last 3 months."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "spytrend"
+      description: "Spytrend advertising analytics MCP server"
+      transport: "streamable_http"
+      url: "https://mcp.spytrend.com/mcp"
+policy:
+  allow_implicit_invocation: true

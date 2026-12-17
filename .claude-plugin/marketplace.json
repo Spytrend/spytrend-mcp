@@ -11,7 +11,7 @@
   "plugins": [
     {
       "name": "spytrend-mcp-skills",
-      "description": "Six Spytrend workflows for advertising intelligence, advertiser research, webmaster analysis, website review, keyword search, and shop discovery.",
+      "description": "Spytrend workflows for advertising intelligence, advertiser research, webmaster analysis, website review, keyword search, shop discovery and more.",
       "source": "./"
     }
   ]

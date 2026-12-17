@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "anyOf": [{"required": ["keyword"]}, {"required": ["domain"]}, {"required": ["vertical"]}],
+  "properties": {
+    "keyword": {"type": "string", "minLength": 1, "maxLength": 120},
+    "domain": {"type": "string", "minLength": 1, "maxLength": 253},
+    "vertical": {"type": "string", "maxLength": 100},
+    "country": {"type": "string", "pattern": "^[A-Za-z]{2}$"},
+    "period_from": {"type": "string", "format": "date"},
+    "period_to": {"type": "string", "format": "date"},
+    "entity": {"type": "string", "enum": ["ad", "creo"], "default": "ad"},
+    "max_items": {"type": "string", "enum": ["20", "100", "500"], "default": "100"},
+    "output_mode": {"type": "string", "enum": ["chat", "markdown", "html"]},
+    "language": {"type": "string", "pattern": "^[A-Za-z]{2,8}(-[A-Za-z0-9]{1,8})*$", "maxLength": 16}
+  }
+}

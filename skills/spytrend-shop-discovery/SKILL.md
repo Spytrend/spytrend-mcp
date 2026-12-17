@@ -2,20 +2,28 @@
 name: spytrend-shop-discovery
 description: >-
   Discover store domains by traffic, qualified growth and advertising activity
-  with SpyTrend MCP data, then inspect a bounded set of leading stores' ads and
+  with Spytrend MCP data, then inspect a bounded set of leading stores' ads and
   advertisers, from a database of 1B+ tracked Meta ads. Use when the user wants
   to find growing e-commerce or dropshipping stores, see which shops advertise
   most in a niche or country, run product research through stores that are
-  taking off, or scout new stores that just started running heavy ads. Triggers:
-  "shop spy", "fast-growing Shopify stores", "find winning products", "product
-  research", "stores scaling their ads"; RU «найди быстрорастущие магазины»,
-  «товарка: какие магазины взлетают», «спай магазинов и товаров»; ES «productos
-  ganadores»; PT «produtos vencedores». Not for one known domain (use spytrend-
-  website-review) and not for advertiser rankings without stores (use spytrend-
-  advertiser-overview).
+  taking off, or scout new stores that just started running heavy ads. Also use
+  when the user mentions "shop spy," "fast-growing Shopify stores," "trending
+  stores," "find winning products," "product research," "dropshipping stores
+  with the most traffic," "stores scaling their ads," "top stores by advertising
+  activity," or "which shops grew fastest." Not for one known domain (use
+  spytrend-website-review) and not for advertiser rankings without stores (use
+  spytrend-advertiser-overview).
+when_to_use: >-
+  Триггеры на русском: «найди быстрорастущие магазины», «какие магазины
+  масштабируют рекламу», «найди работающие товары через взлетающие магазины»,
+  «товарка: какие магазины взлетают», «дропшиппинг-магазины с наибольшим
+  трафиком», «топ магазинов по рекламной активности», «новые магазины с платным
+  трафиком». Мультиязычные: «produtos vencedores» (PT), «productos ganadores»
+  (ES), «лидеры товарки», «product research» (EN). Спай-триггеры: «спай
+  магазинов и товаров».
 ---
 
-# SpyTrend shop discovery
+# Spytrend shop discovery
 
 Read `references/spytrend-contract.md` before making any data call.
 
@@ -29,7 +37,7 @@ Read `references/spytrend-contract.md` before making any data call.
 
 ## Preflight
 
-Call `get_usage`, state the three page limits, drilldown cap, media choice and
+Call `get_usage` once, state the three page limits, drilldown cap, media choice and
 worst-case spend. Decide whether domain scope is exact host or root plus
 subdomains and label it.
 
@@ -50,7 +58,7 @@ subdomains and label it.
    offset only until the target is filled or three pages have been inspected.
    Report fetched, admitted and rendered counts. Never promise implicit top-up.
 4. Traffic is a monthly estimate for `traffic_as_of`. Growth is shown only when
-   qualified. `ads_monthly` counts ads first discovered by SpyTrend; it is not a
+   qualified. `ads_monthly` counts ads first discovered by Spytrend; it is not a
    platform-launch series, and the open month is incomplete.
 5. Select at most one unique admitted store from each cut for drilldown. For each,
    use `search_ads` with `landing_domain_exact=true`, the exact domain and

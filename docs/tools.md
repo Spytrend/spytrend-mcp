@@ -11,7 +11,7 @@ precise to work from.
 behind a group of ads: one account running many ads across different pages, domains and countries.
 The tool names keep the original word; the descriptions do not depend on it.
 
-> All twenty-one tools the server exposes are documented here. Costs are given per tool; `get_usage` is
+> Every tool the server exposes is listed in the generated table at the end of this page. Costs are given per tool; `get_usage` is
 > free and always answers from the server itself, so it is the one place that cannot go stale.
 
 **Contents**
@@ -503,3 +503,59 @@ question that could be read two ways — "show me their ads" can mean the placem
 videos inside them, and the two live in different tools.
 
 Anything that looks like a genuine fault: <https://spytrend.com/contact/>.
+
+---
+
+<!-- spytrend:tools:start -->
+## Full tool list (generated)
+
+45 tools, generated from the live server card (https://mcp.spytrend.com/.well-known/mcp/server-card.json) — the authoritative list is `tools/list`.
+
+| Tool | What it does | Cost |
+|---|---|---|
+| `add_to_favorites` | Save an ad or creative to a folder. | 1 MCP credit per ad including multilang, 10 per creative; already-saved items are free |
+| `budget_aggregates` | Modelled monthly ad budget of 1-3 sites: change, acceleration, country shares, spread over creatives. | 1 MCP credit |
+| `compare_startups` | Side-by-side comparison of 2-4 companies: funding, revenue, team, traffic, ads. | Startups Business plan; 5 objects per company card |
+| `enrich_startups` | Company cards for a list of up to 20 domains, per-item status. | Startups Business plan; 5 objects per company card |
+| `find_competitors` | Direct competitors of a site: its saved paid analysis where it exists, otherwise rules and an AI judge; plus look-alike sites by site profile. | 1 MCP credit |
+| `find_similar_ads` | Ads that re-use one creative. | 1 MCP credit per delivered row |
+| `find_similar_creatives` | Creatives visually close to a given one. | 1 MCP credit per delivered row |
+| `find_similar_webmasters` | Accounts whose footprint resembles a given one. | 1 MCP credit per delivered row |
+| `get_ad` | Full ad and media. Multilang: primary creative and all available slides; unavailable primary media is not charged. | 50 MCP credits per multilang-upload ad per new call (all returned slides included); 1 per ordinary ad; 10 per TikTok ad |
+| `get_ads` | Up to 50 ads by id in one call, each exactly as get_ad returns it; a missing id fails alone. | the sum of the get_ad prices of the delivered ads |
+| `get_ads_analytics` | Get bounded Meta-only totals and status, country, category, domain, advertiser and account breakdowns for an ad selection. | Pro+; 1 MCP credit per delivered row |
+| `get_advertiser` | One advertiser page in full: volume, geos, categories, recent creatives. | 1 MCP credit per delivered row |
+| `get_creative` | One creative in full, with the ads and advertisers re-using it. | 1 MCP credit per delivered row |
+| `get_creative_family_monthly_share` | Monthly shares of a category's top creative families per country beside the same months a year earlier. | 1 MCP credit |
+| `get_influencer` | One creator card from the directory: audience, activity, country, niche. No contacts. | 1 MCP credit |
+| `get_investor` | One investor card with optional rounds, holdings, funds, links or filings. | Startups Business plan; 1 object per card or row |
+| `get_media` | The image or video behind an ad or creative. Multilang ads use the same primary creative and full carousel as get_ad. | 50 MCP credits per multilang-upload ad per new call (all returned slides included); 1 per ordinary ad; 10 per creative |
+| `get_shop` | One site in full: traffic estimate, commerce stack, advertising rollup. | 1 MCP credit |
+| `get_startup` | One company card by domain, with optional public team and similar companies. | Startups Business plan; 5 objects per card, 1 per included row |
+| `get_startup_ads` | Meta and TikTok ads of Startups catalog companies, or of one company by domain. | Startups Business plan; 1 object per ad |
+| `get_startup_ads_growth` | Funding volume, investor activity and ad launches around funding rounds. | Startups Business plan; 1 object per row |
+| `get_trends` | Aggregated rankings by country, advertiser, account, app, destination domain or launch acceleration. | 1 MCP credit per delivered row |
+| `get_usage` | MCP credits left this period and what the plan allows. | free |
+| `get_webmaster` | One account in full: domains, pages, tracking ids, destinations. | 1 MCP credit per delivered row |
+| `get_webmaster_similarity_facets` | What two accounts actually share: domains, pages, tracking ids, geos. | 1 MCP credit per delivered row |
+| `list_favorites` | What is saved, by folder. | free |
+| `lookup_startup` | Find a company outside the catalog by name or domain. | Startups Business plan; 1 object per found company |
+| `search_ads` | Find ads by keyword, country, category, status, advertiser, destination domain or exact creative match. | 1 MCP credit per delivered row |
+| `search_advertisers` | Find advertiser pages by name, category, country or volume. | 1 MCP credit per delivered row |
+| `search_content` | Find short-video content ideas (Reels, TikTok, Shorts) by meaning, with engagement numbers. | 1 MCP credit per delivered row |
+| `search_creatives` | Find unique creatives and how widely each one is re-used across advertisers. | 1 MCP credit per delivered row |
+| `search_funding_rounds` | Funding rounds by country, category, round type, amount and date. | Startups Business plan; 1 object per row |
+| `search_hubs` | Browse where ads send traffic, grouped by destination type. | catalog free; 1 MCP credit per profile row |
+| `search_influencers` | Find YouTube channels and Instagram accounts by country, niche, audience size and activity. No contacts. | 1 MCP credit per row with statistics |
+| `search_investors` | Investors by name and by the rounds they joined; facets and summaries. | Startups Business plan; 1 object per row |
+| `search_products` | Find the products ads lead to, with each product's own ad counts, launch dates and shop. | 1 MCP credit per delivered row |
+| `search_shops` | Find online shops (the /shops catalogue) by country, active ads, traffic and growth, with commerce signals. | 1 MCP credit per delivered row |
+| `search_startup_news` | Startup news by keyword, company, event type and date. | Startups Business plan; 1 object per row |
+| `search_startups` | Funded companies by sector, country, stage, funding, traffic and investor; facets and summaries. | Startups Business plan; 1 object per row |
+| `search_webmasters` | Find the account behind a group of ads by its domains, pages or tracking ids. | 1 MCP credit per delivered row |
+| `accept_pricing_terms` | Show the MCP pricing terms and record the account's consent once the user agrees. | free |
+| `estimate_cost` | What a tool call would charge and what remains, before making it. | free |
+| `get_web2app_market` | Web2App funnels market: categories, brands and the week's funnels (annual Web2App plan). | 1 token per call |
+| `search_affiliate_offers` | Nutra and crypto affiliate offers with their ads (annual Nutra / Crypto plan). | 1 token per delivered row |
+| `get_affiliate_celebrities` | Celebrities nutra and crypto landing pages use, with their ads and sites (annual Nutra / Crypto plan). | 1 token per call |
+<!-- spytrend:tools:end -->

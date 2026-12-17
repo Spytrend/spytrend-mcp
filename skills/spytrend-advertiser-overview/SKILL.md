@@ -2,21 +2,28 @@
 name: spytrend-advertiser-overview
 description: >-
   Rank the top advertiser pages in a chosen vertical and country and profile
-  each in depth with SpyTrend MCP data: current winning ads, freshly launched
+  each in depth with Spytrend MCP data: current winning ads, freshly launched
   ads, creatives and destination pages, from a database of 1B+ tracked Meta ads.
   Use when the user wants to see who the biggest advertisers in a market are and
   what they run, profile market leaders' current ads, check which pages have the
-  most active ads, or catch fresh launches from top pages. Triggers: "spy on
-  competitor ads", "top advertisers in a niche or country", "biggest
-  advertisers", "longest-running ads", "whose ads dominate this geo"; RU «кто
-  крупнейшие рекламодатели и что они крутят», «топ рекламных страниц рынка»,
-  «спай конкурента»; ES «espiar anuncios de la competencia»; PT «anúncios dos
-  concorrentes»; JA «競合の広告». Not for a whole-vertical map (use spytrend-
-  vertical-intel), one website (use spytrend-website-review) or a text search
-  (use spytrend-keyword-search).
+  most active ads, or catch fresh launches from top pages. Also use when the
+  user mentions "spy on competitor ads," "top advertisers in a niche or
+  country," "biggest advertisers," "what are market leaders running,"
+  "longest-running ads," "profile the top pages," "whose ads dominate this geo,"
+  or "show the winners top advertisers run right now." Not for a whole-vertical
+  map with networks and creative rankings (use spytrend-vertical-intel), one
+  website (use spytrend-website-review) or a text search (use
+  spytrend-keyword-search).
+when_to_use: >-
+  Триггеры на русском: «кто крупнейшие рекламодатели и что они крутят», «топ
+  рекламных страниц рынка», «что крутят топовые рекламодатели», «у кого больше
+  всего активных объявлений», «свежие запуски лидеров», «чья реклама доминирует
+  в этом гео», «что крутится дольше всех у топов». Мультиязычные: «ver anuncios
+  de la competencia» (ES), «anúncios dos concorrentes» (PT), «競合の広告» (JA).
+  Спай-триггеры: «спай конкурента», «espiar anuncios de la competencia» (ES).
 ---
 
-# SpyTrend advertiser overview
+# Spytrend advertiser overview
 
 Read `references/spytrend-contract.md` before making any data call.
 
@@ -28,7 +35,7 @@ Read `references/spytrend-contract.md` before making any data call.
 
 ## Preflight
 
-Call `get_usage`, state the profile count and maximum spend, and get media
+Call `get_usage` once, state the profile count and maximum spend, and get media
 confirmation separately. If the account does not own the requested vertical,
 show the returned access state instead of calling an unfiltered market and
 pretending it answers the original question.
@@ -46,7 +53,7 @@ pretending it answers the original question.
    server-ranked candidate and do not claim exact filtered activity.
 3. For recently discovered advertiser activity, make a separate `get_trends`
    call using `sort_by=launched_14d`. This field currently counts ads first
-   discovered by SpyTrend in that window; label it exactly that way, never as
+   discovered by Spytrend in that window; label it exactly that way, never as
    Facebook launches. Never derive this table by re-sorting the bounded current
    leaderboard.
 4. For each admitted advertiser, call `search_creatives` with its page id and
@@ -59,19 +66,21 @@ pretending it answers the original question.
    `categories` and `countries`, `status_today=active`, `sort_by=date`,
    `dedupe=true` and a small explicit limit. A first-discovered date stays
    labeled as first discovered unless the response supplies the platform launch
-   date. Pass the page id in `page_id`, never in `advertiser_id`: that parameter
-   takes the internal advertiser UUID returned by `search_advertisers`, and a page
-   id placed there is ignored without an error — the call then answers for the
-   whole unfiltered market. If you hold the UUID instead, pass it in
-   `advertiser_id`. Before reporting, verify the binding: every returned row must
-   carry the identifier you filtered on.
+   date. Pass the page id in `page_id`. `advertiser_id` takes the internal
+   advertiser UUID (the `advertiser_id` field of a `search_advertisers` row); a
+   page id placed there is applied as `page_id` and reported in the result's
+   `params.normalized`, and any other value is rejected. Before reporting,
+   verify the binding: every returned row must carry the identifier you
+   filtered on. The rows already carry the card fields; open full text only for
+   ads the user picks, in one `get_ads` call (up to 50 ids) when it is listed.
 6. Use advertiser card data for exact page counters and destination coverage
    when the card carries no `card_status` field: a complete card does not emit
    it. When `card_status` is `building`, the card is a placeholder and its
    counters are unavailable, not zero; say so instead of reporting numbers.
    Category counters describe the labeled subset and must be presented with
    coverage.
-7. With media confirmed, fetch only the final selected ids. Prefer the lower-cost
+7. With media confirmed, fetch only the final selected ids, in one `get_media`
+   call of up to 500 ids, skipping ads already opened. Prefer the lower-cost
    representative-ad media path when one placement example is sufficient, and
    state that choice.
 

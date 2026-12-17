@@ -1,6 +1,6 @@
 # Spytrend skills
 
-Six ready-made workflows for AI assistants that are connected to the Spytrend MCP server. A skill is
+Ready-made workflows for AI assistants that are connected to the Spytrend MCP server. A skill is
 a plain folder: `SKILL.md` tells the assistant when the workflow applies and how to run it, `agents/`
 carries the Codex descriptor, `references/` holds the report template. The assistant reads the skill,
 decides which tools to call, and renders a report you can send on.

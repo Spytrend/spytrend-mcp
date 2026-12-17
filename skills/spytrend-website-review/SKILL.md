@@ -1,21 +1,28 @@
 ---
 name: spytrend-website-review
 description: >-
-  Review one website or store domain with SpyTrend MCP data: monthly traffic
+  Review one website or store domain with Spytrend MCP data: monthly traffic
   estimate, advertising footprint over time, which advertiser pages run ads to
   it and its leading creatives, from a database of 1B+ tracked Meta ads. Use
   when the user gives a domain or URL and wants its traffic, whether and since
   when it runs ads, who sends paid traffic to it, or how its ad volume changed
-  month by month. Triggers: "store spy", "does this site run ads", "how much
-  traffic does this store get", "check this domain: traffic, ads, creatives",
-  "competitor website traffic"; RU «крутит ли домен рекламу», «сколько трафика у
-  сайта», «спай магазина». Use this instead of guessing about a specific site's
-  ads or traffic. Not for discovering new stores (use spytrend-shop-discovery),
-  whole niches (use spytrend-vertical-intel) or the operation behind the ads
-  (use spytrend-webmaster-overview).
+  month by month. Also use when the user mentions "store spy," "does this site
+  run ads," "how much traffic does this store get," "check this domain: traffic,
+  ads, creatives," "competitor website traffic," "ads that lead to this domain,"
+  "is this store ad-driven or organic," or pastes a store link asking for
+  advertising research. Always use this instead of guessing when asked about a
+  specific site's ads or traffic. Not for discovering new stores (use
+  spytrend-shop-discovery), whole niches (use spytrend-vertical-intel) or the
+  operation behind the ads (use spytrend-webmaster-overview).
+when_to_use: >-
+  Триггеры на русском: «крутит ли домен рекламу», «сколько трафика у сайта»,
+  «проверь домен: трафик, объявления, креативы», «когда сайт начал крутить
+  рекламу», «сколько объявлений ведут на домен», «разбор рекламы по сайту
+  конкурента», «магазин попался в ленте — проверь трафик и рекламу».
+  Спай-триггеры: «спай магазина», «store spy».
 ---
 
-# SpyTrend website advertising review
+# Spytrend website advertising review
 
 Read `references/spytrend-contract.md` before making any data call.
 
@@ -23,7 +30,7 @@ Read `references/spytrend-contract.md` before making any data call.
 
 1. Accept one domain, remove scheme, path and leading `www`, and preserve the
    user's exact input as context. Reject credentials and IP-literal targets.
-2. Call `get_usage`. State explicit seed limits, profile cap, media count and
+2. Call `get_usage` once. State explicit seed limits, profile cap, media count and
    worst-case spend.
 3. Default media to off. Do not download or inspect the website itself.
 
@@ -34,7 +41,7 @@ Read `references/spytrend-contract.md` before making any data call.
    state which scope was selected.
 2. Call `get_shop` for the primary returned surface. Extract only bounded public
    fields. Traffic history is a monthly estimate for its stated month.
-3. Label `ads_monthly` as ads first discovered by SpyTrend. It is not a Facebook
+3. Label `ads_monthly` as ads first discovered by Spytrend. It is not a Facebook
    launch series. Mark the open current month incomplete.
 4. For a closed launch window, call `search_ads` with `landing_domain`,
    `landing_domain_exact=true`, optional selected `country`, concrete dates and
@@ -61,11 +68,13 @@ Read `references/spytrend-contract.md` before making any data call.
    two reuse counters as separate measurements: when
    `same_creative_ads_in_selection` exceeds `same_creative_ads_lifetime`, report
    both as returned and do not present the pair as a subset relation.
-   explicit limit. Its representative ads and selection reuse counts are the
+   Its representative ads and selection reuse counts are the
    website-scoped ranking. Do not substitute a country-global
    `search_creatives` page or re-sort a bounded lifetime list.
 8. With confirmation, retrieve media once for the selected representative ad ids
-   and reuse it in every report section.
+   (one `get_media` call of up to 500 ids) and reuse it in every report section.
+9. For several domains at once, use `$spytrend-domain-audit` instead of
+   repeating this workflow per domain.
 
 ## Report
 

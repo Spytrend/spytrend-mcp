@@ -34,7 +34,7 @@ everything at once.
 - Rankings: `get_trends`
 - Look-alikes: `find_similar_ads`, `find_similar_creatives`, `find_similar_webmasters`, `get_webmaster_similarity_facets`
 - Folders and balance: `add_to_favorites`, `list_favorites`, `get_usage`
-- Twenty-one tools in all. Costs are in the tool reference; `get_usage` always answers from the server.
+- The full tool list with costs is in the tool reference and `tools/list`; `get_usage` always answers from the server.
 
 ## Recipes
 
@@ -45,7 +45,7 @@ everything at once.
 
 ## Skills
 
-- [Skills](https://github.com/Spytrend/spytrend-mcp/tree/main/skills): six ready-made workflows for Claude Code and Codex — vertical intelligence, advertiser overview, webmaster overview, website review, keyword search, shop discovery. Plain folders; copy into the assistant's skills directory.
+- [Skills](https://github.com/Spytrend/spytrend-mcp/tree/main/skills): ready-made workflows for Claude Code and Codex, listed in skills/manifest.json. Plain folders; copy into the assistant's skills directory.
 - [Connection manual for agents](https://mcp.spytrend.com/llms.txt): token flow, per-client connection paths, access and billing, straight from the server.
 
 ## Product

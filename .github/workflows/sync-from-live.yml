@@ -1,0 +1,41 @@
+name: Sync from live server
+
+# Regenerates the tool tables (README.md, docs/tools.md), the skills/ pack and the
+# plugin versions from the public live SpyTrend MCP endpoints, and commits any change.
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-from-live
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Sync from live endpoints
+        run: python3 scripts/sync_from_live.py --repo-root .
+
+      - name: Commit and push
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "Already in sync."
+            exit 0
+          fi
+          version=$(python3 -c 'import json; print(json.load(open("skills/manifest.json"))["version"])')
+          tools=$(sed -n 's/^\([0-9][0-9]*\) tools, generated from the live server card.*/\1/p' README.md | head -n1)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "sync: tools and skills from live server (v${version}, ${tools} tools)"
+          git push origin HEAD:main

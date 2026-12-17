@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render a bounded SpyTrend report without network or shell execution."""
+"""Render a bounded Spytrend report without network or shell execution."""
 
 from __future__ import annotations
 

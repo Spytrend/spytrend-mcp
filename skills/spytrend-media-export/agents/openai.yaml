@@ -1,0 +1,13 @@
+interface:
+  display_name: "Spytrend Creative Media Export"
+  short_description: "Download the images and videos of selected ads"
+  default_prompt: "Use $spytrend-media-export to collect the videos of the 100 most recent nutra ads in Brazil."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "spytrend"
+      description: "Spytrend advertising analytics MCP server"
+      transport: "streamable_http"
+      url: "https://mcp.spytrend.com/mcp"
+policy:
+  allow_implicit_invocation: true

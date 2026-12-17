@@ -2,20 +2,26 @@
 name: spytrend-webmaster-overview
 description: >-
   Profile the advertising network behind a domain or a group of ads with
-  SpyTrend MCP data: connected domains, advertiser pages, identifiers tying ads
+  Spytrend MCP data: connected domains, advertiser pages, identifiers tying ads
   to one operator, target countries and the creatives that operation reuses
   most, from a database of 1B+ tracked Meta ads. Use when the user wants to know
   who is behind a set of ads, see everything one operator or competitor runs
   across pages and domains, or check whether identical ads on different pages
-  belong to one player. Triggers: "ads spy across pages", "who is behind these
-  ads", "everything this operator runs", "the whole operation", "network behind
-  a landing domain"; RU «кто стоит за рекламой этого домена», «какие ещё домены
-  у этого рекламодателя», «вся связка страниц оператора». Not for ranking
-  advertiser pages in a market (use spytrend-advertiser-overview) and not for a
-  website's traffic review (use spytrend-website-review).
+  belong to one player. Also use when the user mentions "ads spy across pages,"
+  "who is behind these ads," "everything this operator runs," "same company
+  running ads across pages," "what other domains does this advertiser operate,"
+  "the whole operation," "network behind a landing domain," or "trace who
+  launched these ads." Not for ranking advertiser pages in a market (use
+  spytrend-advertiser-overview) and not for a website's traffic review (use
+  spytrend-website-review).
+when_to_use: >-
+  Триггеры на русском: «кто стоит за рекламой этого домена», «покажи всё, что
+  крутит этот игрок», «это одна контора льёт с разных страниц?», «какие ещё
+  домены у этого рекламодателя», «весь след того, кто крутит эти объявления»,
+  «вся связка страниц оператора».
 ---
 
-# SpyTrend advertising network overview
+# Spytrend advertising network overview
 
 Read `references/spytrend-contract.md` before making any data call. The skill
 name preserves the MCP entity name for routing; user-facing output says
@@ -23,7 +29,7 @@ name preserves the MCP entity name for routing; user-facing output says
 
 ## Resolve one network
 
-1. Call `get_usage` and disclose the planned depth and media choice.
+1. Call `get_usage` once and disclose the planned depth and media choice.
 2. If the input is not already a canonical id, call `search_webmasters` by exact
    domain or query with a small limit. Show ambiguous candidates and ask the user
    to choose rather than merging them.
@@ -52,7 +58,8 @@ name preserves the MCP entity name for routing; user-facing output says
 5. If the card contains a network-specific creative slice, use its slice order
    for "most reused by this network". Keep market-wide family size as separate
    context; do not use it to reorder the network slice.
-6. With confirmation, retrieve media for only the chosen rows. A representative
+6. With confirmation, retrieve media for only the chosen rows, in one
+   `get_media` call of up to 500 ids. A representative
    ad is a cheaper placement example; a creative fetch represents the material
    family. State which path was used.
 
