@@ -1,0 +1,13 @@
+interface:
+  display_name: "Spytrend Video by Link"
+  short_description: "Download, transcribe and analyze a social video"
+  default_prompt: "Use $spytrend-video to transcribe and analyze this Instagram Reel: https://www.instagram.com/reel/EXAMPLE/"
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "spytrend"
+      description: "Spytrend advertising analytics MCP server"
+      transport: "streamable_http"
+      url: "https://mcp.spytrend.com/mcp"
+policy:
+  allow_implicit_invocation: true

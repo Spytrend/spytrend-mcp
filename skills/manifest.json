@@ -1,8 +1,8 @@
 {
-  "version": "1.2.0",
-  "resource_base": "spytrend://skills/v1.2.0/",
-  "http_base": "/skills/v1.2.0/",
-  "archive_path": "/skills/v1.2.0/spytrend-skills-v1.2.0.zip",
+  "version": "1.3.0",
+  "resource_base": "spytrend://skills/v1.3.0/",
+  "http_base": "/skills/v1.3.0/",
+  "archive_path": "/skills/v1.3.0/spytrend-skills-v1.3.0.zip",
   "contract": "contract.md",
   "skills": [
     {
@@ -1298,6 +1298,156 @@
           "max_length": 16
         }
       ]
+    },
+    {
+      "name": "spytrend-video",
+      "prompt": "spytrend_video",
+      "title": "Video by link",
+      "description": "Work with one Instagram, TikTok or YouTube video by its link, or with the video of a Spytrend ad, through Spytrend MCP tools: download the file, get the spoken transcript, analyze a video (hook, beats, shot list, call to action, hashtags) or read an Instagram video's AI markup (summary, brands, on-screen text, scenes). Use when the user shares an instagram.com, instagr.am, tiktok.com, youtube.com or youtu.be link and wants the video, its words, a summary, a translation, why it works or how to remake it, or asks what an ad found in Spytrend says. Also use when the user says \"download this reel,\" \"transcribe this TikTok,\" \"what does he say in this video,\" \"analyze this reel,\" or \"break down this ad video.\" Not for searching many ads or creatives (use keyword search or media export).",
+      "input_schema": "schemas/video.input.json",
+      "tools": [
+        {
+          "name": "get_usage",
+          "response_fields": [
+            "remaining"
+          ]
+        },
+        {
+          "name": "download_instagram_video",
+          "params": [
+            "url"
+          ],
+          "response_fields": [
+            "download_url",
+            "expires_at"
+          ]
+        },
+        {
+          "name": "download_youtube_video",
+          "params": [
+            "url"
+          ],
+          "response_fields": [
+            "download_url",
+            "expires_at",
+            "how_to_download"
+          ]
+        },
+        {
+          "name": "transcribe_instagram_video",
+          "params": [
+            "url"
+          ],
+          "response_fields": [
+            "status",
+            "text",
+            "language",
+            "srt"
+          ]
+        },
+        {
+          "name": "transcribe_youtube_video",
+          "params": [
+            "url"
+          ],
+          "response_fields": [
+            "status",
+            "text",
+            "language"
+          ]
+        },
+        {
+          "name": "transcribe_tiktok_video",
+          "params": [
+            "url"
+          ],
+          "response_fields": [
+            "status",
+            "text",
+            "language",
+            "srt"
+          ]
+        },
+        {
+          "name": "analyze_video",
+          "params": [
+            "url"
+          ],
+          "response_fields": [
+            "status",
+            "transcript",
+            "hook",
+            "beats",
+            "shots",
+            "cta",
+            "hashtags",
+            "strategy"
+          ]
+        },
+        {
+          "name": "get_instagram_video_markup",
+          "params": [
+            "url"
+          ],
+          "response_fields": [
+            "status",
+            "summary",
+            "brands",
+            "on_screen_text",
+            "scenes"
+          ]
+        },
+        {
+          "name": "get_ad_video_transcript",
+          "params": [
+            "ad_id",
+            "creative_id",
+            "translate_to"
+          ],
+          "response_fields": [
+            "status",
+            "text",
+            "language",
+            "translation"
+          ]
+        }
+      ],
+      "arguments": [
+        {
+          "name": "url",
+          "title": "Video link",
+          "description": "Instagram, TikTok or YouTube video link, or the bare video id.",
+          "required": true,
+          "max_length": 2048
+        },
+        {
+          "name": "goal",
+          "title": "Goal",
+          "description": "What to get from the video: the file, the transcript, the analysis or the markup.",
+          "allowed": [
+            "download",
+            "transcribe",
+            "analyze",
+            "markup"
+          ]
+        },
+        {
+          "name": "output_mode",
+          "title": "Output",
+          "description": "Preferred output mode.",
+          "allowed": [
+            "chat",
+            "markdown",
+            "html"
+          ]
+        },
+        {
+          "name": "language",
+          "title": "Language",
+          "description": "BCP-47 output language; defaults to the user's language.",
+          "max_length": 16
+        }
+      ]
     }
   ],
   "assets": [
@@ -1306,119 +1456,126 @@
       "mime_type": "text/markdown; charset=utf-8",
       "size": 7283,
       "sha256": "4d7b5bf75b958bd079cfa91725641f114d200b70a238ead00433394d7dbaeca3",
-      "uri": "spytrend://skills/v1.2.0/contract.md"
+      "uri": "spytrend://skills/v1.3.0/contract.md"
     },
     {
       "path": "schemas/advertiser-overview.input.json",
       "mime_type": "application/json; charset=utf-8",
       "size": 654,
       "sha256": "3d699b67385354108027ee0c46ddc7ead768300715c28957045d2e70df978c5c",
-      "uri": "spytrend://skills/v1.2.0/schemas/advertiser-overview.input.json"
+      "uri": "spytrend://skills/v1.3.0/schemas/advertiser-overview.input.json"
     },
     {
       "path": "schemas/domain-audit.input.json",
       "mime_type": "application/json; charset=utf-8",
       "size": 786,
       "sha256": "69e3226927d243c75d132b86e91a5fc6335f614634fe10597d09fb01a6041964",
-      "uri": "spytrend://skills/v1.2.0/schemas/domain-audit.input.json"
+      "uri": "spytrend://skills/v1.3.0/schemas/domain-audit.input.json"
     },
     {
       "path": "schemas/keyword-search.input.json",
       "mime_type": "application/json; charset=utf-8",
       "size": 732,
       "sha256": "bc36ee24ae2587a5a01cf3c9da8e8a2a5d77b90c71b64737b065991f41370db5",
-      "uri": "spytrend://skills/v1.2.0/schemas/keyword-search.input.json"
+      "uri": "spytrend://skills/v1.3.0/schemas/keyword-search.input.json"
     },
     {
       "path": "schemas/media-export.input.json",
       "mime_type": "application/json; charset=utf-8",
       "size": 939,
       "sha256": "c4b32aa0849574bf7ec743cc9cf1f321171cd62b5957a3bbe1201bc9c6c846fe",
-      "uri": "spytrend://skills/v1.2.0/schemas/media-export.input.json"
+      "uri": "spytrend://skills/v1.3.0/schemas/media-export.input.json"
     },
     {
       "path": "schemas/report.schema.json",
       "mime_type": "application/json; charset=utf-8",
       "size": 2376,
       "sha256": "0d1333decfc29791c11322c5ec4509740667a3962c8a018e41184229dd6f6bb5",
-      "uri": "spytrend://skills/v1.2.0/schemas/report.schema.json"
+      "uri": "spytrend://skills/v1.3.0/schemas/report.schema.json"
     },
     {
       "path": "schemas/shop-discovery.input.json",
       "mime_type": "application/json; charset=utf-8",
       "size": 645,
       "sha256": "1903c1bf4a491c5aa3a811aa5b19aecdfc8d4a79ce000579ea60a4cdf83067fe",
-      "uri": "spytrend://skills/v1.2.0/schemas/shop-discovery.input.json"
+      "uri": "spytrend://skills/v1.3.0/schemas/shop-discovery.input.json"
     },
     {
       "path": "schemas/startup-research.input.json",
       "mime_type": "application/json; charset=utf-8",
       "size": 710,
       "sha256": "6ee26a9fc3e158f3691b5f3818bcd5f80620fbb6837e2b0b5813a611402a2114",
-      "uri": "spytrend://skills/v1.2.0/schemas/startup-research.input.json"
+      "uri": "spytrend://skills/v1.3.0/schemas/startup-research.input.json"
     },
     {
       "path": "schemas/vertical-intel.input.json",
       "mime_type": "application/json; charset=utf-8",
       "size": 783,
       "sha256": "7d1895d34716b3e616c1d0426ba0cdac5b9b3ac4c01d3ffcf8ddd3ec6ee74797",
-      "uri": "spytrend://skills/v1.2.0/schemas/vertical-intel.input.json"
+      "uri": "spytrend://skills/v1.3.0/schemas/vertical-intel.input.json"
+    },
+    {
+      "path": "schemas/video.input.json",
+      "mime_type": "application/json; charset=utf-8",
+      "size": 522,
+      "sha256": "094331b6fa5ff44365c9ba9ddcad13234a11f74a2f77a87c173addf2bbfa816d",
+      "uri": "spytrend://skills/v1.3.0/schemas/video.input.json"
     },
     {
       "path": "schemas/webmaster-overview.input.json",
       "mime_type": "application/json; charset=utf-8",
       "size": 620,
       "sha256": "807865c963c95df93a3e2947ad8247334dcd89cbe9a39540df3e2bce30830fb3",
-      "uri": "spytrend://skills/v1.2.0/schemas/webmaster-overview.input.json"
+      "uri": "spytrend://skills/v1.3.0/schemas/webmaster-overview.input.json"
     },
     {
       "path": "schemas/website-review.input.json",
       "mime_type": "application/json; charset=utf-8",
       "size": 676,
       "sha256": "6b7bd99fcbd982ce64a6ef5ec7f750b19ac6f41c16869a4aac39bf672c264d4f",
-      "uri": "spytrend://skills/v1.2.0/schemas/website-review.input.json"
+      "uri": "spytrend://skills/v1.3.0/schemas/website-review.input.json"
     },
     {
       "path": "scripts/render_report.py",
       "mime_type": "text/x-python; charset=utf-8",
       "size": 12642,
       "sha256": "31dc31e9efcf6a9db61e626c130e5fae8d565597e2bbdf2c1c4b1f3b678b91fd",
-      "uri": "spytrend://skills/v1.2.0/scripts/render_report.py"
+      "uri": "spytrend://skills/v1.3.0/scripts/render_report.py"
     },
     {
       "path": "spytrend-advertiser-overview/SKILL.md",
       "mime_type": "text/markdown; charset=utf-8",
       "size": 5741,
       "sha256": "3d0c692852666f1bc345153b43c1ce15ea87e3cbb856117edd1dd8f116934209",
-      "uri": "spytrend://skills/v1.2.0/spytrend-advertiser-overview/SKILL.md"
+      "uri": "spytrend://skills/v1.3.0/spytrend-advertiser-overview/SKILL.md"
     },
     {
       "path": "spytrend-advertiser-overview/agents/openai.yaml",
       "mime_type": "application/yaml; charset=utf-8",
       "size": 528,
       "sha256": "2355b9d3ccdab65af315cef923faf26016c041b55cad3caa7024377100b435b7",
-      "uri": "spytrend://skills/v1.2.0/spytrend-advertiser-overview/agents/openai.yaml"
+      "uri": "spytrend://skills/v1.3.0/spytrend-advertiser-overview/agents/openai.yaml"
     },
     {
       "path": "spytrend-advertiser-overview/references/report-template.html",
       "mime_type": "text/html; charset=utf-8",
       "size": 817,
       "sha256": "bf239f7cdcf12a167746edefaa576d095b93eed3c0723cb0e9620fba10ffb6ac",
-      "uri": "spytrend://skills/v1.2.0/spytrend-advertiser-overview/references/report-template.html"
+      "uri": "spytrend://skills/v1.3.0/spytrend-advertiser-overview/references/report-template.html"
     },
     {
       "path": "spytrend-advertiser-overview/references/report-template.md",
       "mime_type": "text/markdown; charset=utf-8",
       "size": 205,
       "sha256": "6731f78a0a6366ad226c40e71b50f211631810c9cc3ee7e91b96f5dd21c79b65",
-      "uri": "spytrend://skills/v1.2.0/spytrend-advertiser-overview/references/report-template.md"
+      "uri": "spytrend://skills/v1.3.0/spytrend-advertiser-overview/references/report-template.md"
     },
     {
       "path": "spytrend-advertiser-overview/references/spytrend-contract.md",
       "mime_type": "text/markdown; charset=utf-8",
       "size": 7283,
       "sha256": "4d7b5bf75b958bd079cfa91725641f114d200b70a238ead00433394d7dbaeca3",
-      "uri": "spytrend://skills/v1.2.0/spytrend-advertiser-overview/references/spytrend-contract.md",
+      "uri": "spytrend://skills/v1.3.0/spytrend-advertiser-overview/references/spytrend-contract.md",
       "generated": true
     },
     {
@@ -1426,35 +1583,35 @@
       "mime_type": "text/markdown; charset=utf-8",
       "size": 3556,
       "sha256": "dd6ee10b86f565f35dce6e22638ffa8f33c95173a340fbcb33ef2bde05febe08",
-      "uri": "spytrend://skills/v1.2.0/spytrend-domain-audit/SKILL.md"
+      "uri": "spytrend://skills/v1.3.0/spytrend-domain-audit/SKILL.md"
     },
     {
       "path": "spytrend-domain-audit/agents/openai.yaml",
       "mime_type": "application/yaml; charset=utf-8",
       "size": 527,
       "sha256": "3cab1ee777de04c2698fea4d84d8f34e9480c78bf433e466b3c1e8ec042018ed",
-      "uri": "spytrend://skills/v1.2.0/spytrend-domain-audit/agents/openai.yaml"
+      "uri": "spytrend://skills/v1.3.0/spytrend-domain-audit/agents/openai.yaml"
     },
     {
       "path": "spytrend-domain-audit/references/report-template.html",
       "mime_type": "text/html; charset=utf-8",
       "size": 797,
       "sha256": "d64881dd04428235fba06e20f22ac9b6a5925dc3a7890c4f8fade89402fc0f37",
-      "uri": "spytrend://skills/v1.2.0/spytrend-domain-audit/references/report-template.html"
+      "uri": "spytrend://skills/v1.3.0/spytrend-domain-audit/references/report-template.html"
     },
     {
       "path": "spytrend-domain-audit/references/report-template.md",
       "mime_type": "text/markdown; charset=utf-8",
       "size": 185,
       "sha256": "cb9ea5f50a152ef805ab9203a28f647c61c0340b5fe1e411c035962576ac210a",
-      "uri": "spytrend://skills/v1.2.0/spytrend-domain-audit/references/report-template.md"
+      "uri": "spytrend://skills/v1.3.0/spytrend-domain-audit/references/report-template.md"
     },
     {
       "path": "spytrend-domain-audit/references/spytrend-contract.md",
       "mime_type": "text/markdown; charset=utf-8",
       "size": 7283,
       "sha256": "4d7b5bf75b958bd079cfa91725641f114d200b70a238ead00433394d7dbaeca3",
-      "uri": "spytrend://skills/v1.2.0/spytrend-domain-audit/references/spytrend-contract.md",
+      "uri": "spytrend://skills/v1.3.0/spytrend-domain-audit/references/spytrend-contract.md",
       "generated": true
     },
     {
@@ -1462,35 +1619,35 @@
       "mime_type": "text/markdown; charset=utf-8",
       "size": 5056,
       "sha256": "16b7866d602294f7305566b2d5bbd72a6d8661195b4fc8751dc1ddab408035af",
-      "uri": "spytrend://skills/v1.2.0/spytrend-keyword-search/SKILL.md"
+      "uri": "spytrend://skills/v1.3.0/spytrend-keyword-search/SKILL.md"
     },
     {
       "path": "spytrend-keyword-search/agents/openai.yaml",
       "mime_type": "application/yaml; charset=utf-8",
       "size": 521,
       "sha256": "1e73b67a7ccf838b88ec1542427b01fdda9fc41bdbe5d6ff7c9725dc5100f29f",
-      "uri": "spytrend://skills/v1.2.0/spytrend-keyword-search/agents/openai.yaml"
+      "uri": "spytrend://skills/v1.3.0/spytrend-keyword-search/agents/openai.yaml"
     },
     {
       "path": "spytrend-keyword-search/references/report-template.html",
       "mime_type": "text/html; charset=utf-8",
       "size": 810,
       "sha256": "c8562d023083a0641f487da33c574d7d3dfcc1142889c38674d8bbfbdd6a9c73",
-      "uri": "spytrend://skills/v1.2.0/spytrend-keyword-search/references/report-template.html"
+      "uri": "spytrend://skills/v1.3.0/spytrend-keyword-search/references/report-template.html"
     },
     {
       "path": "spytrend-keyword-search/references/report-template.md",
       "mime_type": "text/markdown; charset=utf-8",
       "size": 198,
       "sha256": "00ea9492917579f6f8930229167de54bad11bae4987c529dfc514e3fc0f8f679",
-      "uri": "spytrend://skills/v1.2.0/spytrend-keyword-search/references/report-template.md"
+      "uri": "spytrend://skills/v1.3.0/spytrend-keyword-search/references/report-template.md"
     },
     {
       "path": "spytrend-keyword-search/references/spytrend-contract.md",
       "mime_type": "text/markdown; charset=utf-8",
       "size": 7283,
       "sha256": "4d7b5bf75b958bd079cfa91725641f114d200b70a238ead00433394d7dbaeca3",
-      "uri": "spytrend://skills/v1.2.0/spytrend-keyword-search/references/spytrend-contract.md",
+      "uri": "spytrend://skills/v1.3.0/spytrend-keyword-search/references/spytrend-contract.md",
       "generated": true
     },
     {
@@ -1498,35 +1655,35 @@
       "mime_type": "text/markdown; charset=utf-8",
       "size": 2998,
       "sha256": "bbf30217704b4748381a428e5296df8c2421902b3640f4f42ca07aa5c1ad6f1f",
-      "uri": "spytrend://skills/v1.2.0/spytrend-media-export/SKILL.md"
+      "uri": "spytrend://skills/v1.3.0/spytrend-media-export/SKILL.md"
     },
     {
       "path": "spytrend-media-export/agents/openai.yaml",
       "mime_type": "application/yaml; charset=utf-8",
       "size": 490,
       "sha256": "d70ce46b541614b0f272725305e31b66092978f237fd3aadd179b17a39eac08a",
-      "uri": "spytrend://skills/v1.2.0/spytrend-media-export/agents/openai.yaml"
+      "uri": "spytrend://skills/v1.3.0/spytrend-media-export/agents/openai.yaml"
     },
     {
       "path": "spytrend-media-export/references/report-template.html",
       "mime_type": "text/html; charset=utf-8",
       "size": 796,
       "sha256": "2d0ea64bdcd08be31c3e783a95803427f725ccabb16abc4d00ddc01a556c313f",
-      "uri": "spytrend://skills/v1.2.0/spytrend-media-export/references/report-template.html"
+      "uri": "spytrend://skills/v1.3.0/spytrend-media-export/references/report-template.html"
     },
     {
       "path": "spytrend-media-export/references/report-template.md",
       "mime_type": "text/markdown; charset=utf-8",
       "size": 184,
       "sha256": "e03c9386829cca3f9c4693102e0f5510d20abdd0f7415e91550408cedb7b2961",
-      "uri": "spytrend://skills/v1.2.0/spytrend-media-export/references/report-template.md"
+      "uri": "spytrend://skills/v1.3.0/spytrend-media-export/references/report-template.md"
     },
     {
       "path": "spytrend-media-export/references/spytrend-contract.md",
       "mime_type": "text/markdown; charset=utf-8",
       "size": 7283,
       "sha256": "4d7b5bf75b958bd079cfa91725641f114d200b70a238ead00433394d7dbaeca3",
-      "uri": "spytrend://skills/v1.2.0/spytrend-media-export/references/spytrend-contract.md",
+      "uri": "spytrend://skills/v1.3.0/spytrend-media-export/references/spytrend-contract.md",
       "generated": true
     },
     {
@@ -1534,35 +1691,35 @@
       "mime_type": "text/markdown; charset=utf-8",
       "size": 4785,
       "sha256": "9a9c8e068989b4e0b9977999454c909a3f9755f3445c03463d7ea31800f40348",
-      "uri": "spytrend://skills/v1.2.0/spytrend-shop-discovery/SKILL.md"
+      "uri": "spytrend://skills/v1.3.0/spytrend-shop-discovery/SKILL.md"
     },
     {
       "path": "spytrend-shop-discovery/agents/openai.yaml",
       "mime_type": "application/yaml; charset=utf-8",
       "size": 500,
       "sha256": "5567fa5163a2287d415113ed70650e2e66f60f7e9c17237a0875e4959309a1a0",
-      "uri": "spytrend://skills/v1.2.0/spytrend-shop-discovery/agents/openai.yaml"
+      "uri": "spytrend://skills/v1.3.0/spytrend-shop-discovery/agents/openai.yaml"
     },
     {
       "path": "spytrend-shop-discovery/references/report-template.html",
       "mime_type": "text/html; charset=utf-8",
       "size": 814,
       "sha256": "3f64879d066cf3453cab0eeab75a1ccb19d2ef0e097f5d096d9a55a699f9959f",
-      "uri": "spytrend://skills/v1.2.0/spytrend-shop-discovery/references/report-template.html"
+      "uri": "spytrend://skills/v1.3.0/spytrend-shop-discovery/references/report-template.html"
     },
     {
       "path": "spytrend-shop-discovery/references/report-template.md",
       "mime_type": "text/markdown; charset=utf-8",
       "size": 202,
       "sha256": "c0964c3c074176eda948ff7fb5b9489926593cb64a8bc88d221b5ee2073c5657",
-      "uri": "spytrend://skills/v1.2.0/spytrend-shop-discovery/references/report-template.md"
+      "uri": "spytrend://skills/v1.3.0/spytrend-shop-discovery/references/report-template.md"
     },
     {
       "path": "spytrend-shop-discovery/references/spytrend-contract.md",
       "mime_type": "text/markdown; charset=utf-8",
       "size": 7283,
       "sha256": "4d7b5bf75b958bd079cfa91725641f114d200b70a238ead00433394d7dbaeca3",
-      "uri": "spytrend://skills/v1.2.0/spytrend-shop-discovery/references/spytrend-contract.md",
+      "uri": "spytrend://skills/v1.3.0/spytrend-shop-discovery/references/spytrend-contract.md",
       "generated": true
     },
     {
@@ -1570,35 +1727,35 @@
       "mime_type": "text/markdown; charset=utf-8",
       "size": 7479,
       "sha256": "0bd9c2baf84bf000e5312e757a6e3c7f70d542779dbd297c19475c48f7c8c717",
-      "uri": "spytrend://skills/v1.2.0/spytrend-startup-research/SKILL.md"
+      "uri": "spytrend://skills/v1.3.0/spytrend-startup-research/SKILL.md"
     },
     {
       "path": "spytrend-startup-research/agents/openai.yaml",
       "mime_type": "application/yaml; charset=utf-8",
       "size": 507,
       "sha256": "903bfa3a8030fa8aee4b64e8ca18f63c6d839e454c37a30a66e750f69c65500b",
-      "uri": "spytrend://skills/v1.2.0/spytrend-startup-research/agents/openai.yaml"
+      "uri": "spytrend://skills/v1.3.0/spytrend-startup-research/agents/openai.yaml"
     },
     {
       "path": "spytrend-startup-research/references/report-template.html",
       "mime_type": "text/html; charset=utf-8",
       "size": 807,
       "sha256": "a8b6912e2735668724002f46ff119c22539f97ce606852d0aa6064d3480c400d",
-      "uri": "spytrend://skills/v1.2.0/spytrend-startup-research/references/report-template.html"
+      "uri": "spytrend://skills/v1.3.0/spytrend-startup-research/references/report-template.html"
     },
     {
       "path": "spytrend-startup-research/references/report-template.md",
       "mime_type": "text/markdown; charset=utf-8",
       "size": 195,
       "sha256": "cbe6dce1d7e1155bb1d93f29ea848d203551ec1bef45ebcd36d266f605f9c3e5",
-      "uri": "spytrend://skills/v1.2.0/spytrend-startup-research/references/report-template.md"
+      "uri": "spytrend://skills/v1.3.0/spytrend-startup-research/references/report-template.md"
     },
     {
       "path": "spytrend-startup-research/references/spytrend-contract.md",
       "mime_type": "text/markdown; charset=utf-8",
       "size": 7283,
       "sha256": "4d7b5bf75b958bd079cfa91725641f114d200b70a238ead00433394d7dbaeca3",
-      "uri": "spytrend://skills/v1.2.0/spytrend-startup-research/references/spytrend-contract.md",
+      "uri": "spytrend://skills/v1.3.0/spytrend-startup-research/references/spytrend-contract.md",
       "generated": true
     },
     {
@@ -1606,35 +1763,71 @@
       "mime_type": "text/markdown; charset=utf-8",
       "size": 6890,
       "sha256": "63a87d9e0cd27a98c569762e05b4cd294408a4306605727f010ac93cd2f1ed3e",
-      "uri": "spytrend://skills/v1.2.0/spytrend-vertical-intel/SKILL.md"
+      "uri": "spytrend://skills/v1.3.0/spytrend-vertical-intel/SKILL.md"
     },
     {
       "path": "spytrend-vertical-intel/agents/openai.yaml",
       "mime_type": "application/yaml; charset=utf-8",
       "size": 534,
       "sha256": "2908396437ffc92fda2009a73b5f7c34fc14853a1bfd5a65842e08fe40238111",
-      "uri": "spytrend://skills/v1.2.0/spytrend-vertical-intel/agents/openai.yaml"
+      "uri": "spytrend://skills/v1.3.0/spytrend-vertical-intel/agents/openai.yaml"
     },
     {
       "path": "spytrend-vertical-intel/references/report-template.html",
       "mime_type": "text/html; charset=utf-8",
       "size": 800,
       "sha256": "576ca7e1b4c0d20456ffcb0ed922a0900993c30eb2cd0360121f3abda9ed250b",
-      "uri": "spytrend://skills/v1.2.0/spytrend-vertical-intel/references/report-template.html"
+      "uri": "spytrend://skills/v1.3.0/spytrend-vertical-intel/references/report-template.html"
     },
     {
       "path": "spytrend-vertical-intel/references/report-template.md",
       "mime_type": "text/markdown; charset=utf-8",
       "size": 188,
       "sha256": "e2fd857ea327259735de6973718f28c7e87f24836c4d7f622af4e6ef1d019c23",
-      "uri": "spytrend://skills/v1.2.0/spytrend-vertical-intel/references/report-template.md"
+      "uri": "spytrend://skills/v1.3.0/spytrend-vertical-intel/references/report-template.md"
     },
     {
       "path": "spytrend-vertical-intel/references/spytrend-contract.md",
       "mime_type": "text/markdown; charset=utf-8",
       "size": 7283,
       "sha256": "4d7b5bf75b958bd079cfa91725641f114d200b70a238ead00433394d7dbaeca3",
-      "uri": "spytrend://skills/v1.2.0/spytrend-vertical-intel/references/spytrend-contract.md",
+      "uri": "spytrend://skills/v1.3.0/spytrend-vertical-intel/references/spytrend-contract.md",
+      "generated": true
+    },
+    {
+      "path": "spytrend-video/SKILL.md",
+      "mime_type": "text/markdown; charset=utf-8",
+      "size": 5159,
+      "sha256": "ec3193097137df8511b4cd202b2d3e54af59275d798a5be877d4c791b2b30acd",
+      "uri": "spytrend://skills/v1.3.0/spytrend-video/SKILL.md"
+    },
+    {
+      "path": "spytrend-video/agents/openai.yaml",
+      "mime_type": "application/yaml; charset=utf-8",
+      "size": 497,
+      "sha256": "ab1daad4657b1ec77ff716fd8aaa71608119b69d97da445d1f3e24fbdcca4a47",
+      "uri": "spytrend://skills/v1.3.0/spytrend-video/agents/openai.yaml"
+    },
+    {
+      "path": "spytrend-video/references/report-template.html",
+      "mime_type": "text/html; charset=utf-8",
+      "size": 790,
+      "sha256": "1055067a35e43d435a72b15f9c89dfff7ba129d42e7a3144571c978cb0f8f107",
+      "uri": "spytrend://skills/v1.3.0/spytrend-video/references/report-template.html"
+    },
+    {
+      "path": "spytrend-video/references/report-template.md",
+      "mime_type": "text/markdown; charset=utf-8",
+      "size": 178,
+      "sha256": "ce8ffbf883b71011132c2172f37bb880fb944464238127aaba881107468e609e",
+      "uri": "spytrend://skills/v1.3.0/spytrend-video/references/report-template.md"
+    },
+    {
+      "path": "spytrend-video/references/spytrend-contract.md",
+      "mime_type": "text/markdown; charset=utf-8",
+      "size": 7283,
+      "sha256": "4d7b5bf75b958bd079cfa91725641f114d200b70a238ead00433394d7dbaeca3",
+      "uri": "spytrend://skills/v1.3.0/spytrend-video/references/spytrend-contract.md",
       "generated": true
     },
     {
@@ -1642,35 +1835,35 @@
       "mime_type": "text/markdown; charset=utf-8",
       "size": 4280,
       "sha256": "2213887319c8fe1989f6d6027e973135d949620ad2b021d1c5a4526fff50c621",
-      "uri": "spytrend://skills/v1.2.0/spytrend-webmaster-overview/SKILL.md"
+      "uri": "spytrend://skills/v1.3.0/spytrend-webmaster-overview/SKILL.md"
     },
     {
       "path": "spytrend-webmaster-overview/agents/openai.yaml",
       "mime_type": "application/yaml; charset=utf-8",
       "size": 500,
       "sha256": "f44faa0c01d5b244dcdc83f61b0ca9298fc5b52f1ae47929657868e5d03cfb57",
-      "uri": "spytrend://skills/v1.2.0/spytrend-webmaster-overview/agents/openai.yaml"
+      "uri": "spytrend://skills/v1.3.0/spytrend-webmaster-overview/agents/openai.yaml"
     },
     {
       "path": "spytrend-webmaster-overview/references/report-template.html",
       "mime_type": "text/html; charset=utf-8",
       "size": 800,
       "sha256": "16257c4d9587e061c39e4fa8a1100368562c4f9e97b07a9bc9ae7cd58eb2044d",
-      "uri": "spytrend://skills/v1.2.0/spytrend-webmaster-overview/references/report-template.html"
+      "uri": "spytrend://skills/v1.3.0/spytrend-webmaster-overview/references/report-template.html"
     },
     {
       "path": "spytrend-webmaster-overview/references/report-template.md",
       "mime_type": "text/markdown; charset=utf-8",
       "size": 188,
       "sha256": "9b86ded825dce1f675de7fdbd78e73bac8194fb5e5600255f1537115ff215cd7",
-      "uri": "spytrend://skills/v1.2.0/spytrend-webmaster-overview/references/report-template.md"
+      "uri": "spytrend://skills/v1.3.0/spytrend-webmaster-overview/references/report-template.md"
     },
     {
       "path": "spytrend-webmaster-overview/references/spytrend-contract.md",
       "mime_type": "text/markdown; charset=utf-8",
       "size": 7283,
       "sha256": "4d7b5bf75b958bd079cfa91725641f114d200b70a238ead00433394d7dbaeca3",
-      "uri": "spytrend://skills/v1.2.0/spytrend-webmaster-overview/references/spytrend-contract.md",
+      "uri": "spytrend://skills/v1.3.0/spytrend-webmaster-overview/references/spytrend-contract.md",
       "generated": true
     },
     {
@@ -1678,35 +1871,35 @@
       "mime_type": "text/markdown; charset=utf-8",
       "size": 5229,
       "sha256": "271cf30de193dbb2f7a413c0b116780a97989781961acdf930597faec7d81f70",
-      "uri": "spytrend://skills/v1.2.0/spytrend-website-review/SKILL.md"
+      "uri": "spytrend://skills/v1.3.0/spytrend-website-review/SKILL.md"
     },
     {
       "path": "spytrend-website-review/agents/openai.yaml",
       "mime_type": "application/yaml; charset=utf-8",
       "size": 519,
       "sha256": "81594189322c5c822f8e285629d7c26ed890e06148bf1ce42c16e296997c50dc",
-      "uri": "spytrend://skills/v1.2.0/spytrend-website-review/agents/openai.yaml"
+      "uri": "spytrend://skills/v1.3.0/spytrend-website-review/agents/openai.yaml"
     },
     {
       "path": "spytrend-website-review/references/report-template.html",
       "mime_type": "text/html; charset=utf-8",
       "size": 818,
       "sha256": "46f4ed83fbeb90274926fad2dd984c701844fe771eabea1dfc51d2266b043f9e",
-      "uri": "spytrend://skills/v1.2.0/spytrend-website-review/references/report-template.html"
+      "uri": "spytrend://skills/v1.3.0/spytrend-website-review/references/report-template.html"
     },
     {
       "path": "spytrend-website-review/references/report-template.md",
       "mime_type": "text/markdown; charset=utf-8",
       "size": 206,
       "sha256": "f86238617a3c38adce879896e7a56a4cec93267d62778f36f1a277e0d74e7b98",
-      "uri": "spytrend://skills/v1.2.0/spytrend-website-review/references/report-template.md"
+      "uri": "spytrend://skills/v1.3.0/spytrend-website-review/references/report-template.md"
     },
     {
       "path": "spytrend-website-review/references/spytrend-contract.md",
       "mime_type": "text/markdown; charset=utf-8",
       "size": 7283,
       "sha256": "4d7b5bf75b958bd079cfa91725641f114d200b70a238ead00433394d7dbaeca3",
-      "uri": "spytrend://skills/v1.2.0/spytrend-website-review/references/spytrend-contract.md",
+      "uri": "spytrend://skills/v1.3.0/spytrend-website-review/references/spytrend-contract.md",
       "generated": true
     }
   ]

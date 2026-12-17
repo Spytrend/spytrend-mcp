@@ -110,25 +110,30 @@ Most services answer one question: *show me this ad.* This one answers a differe
 ## Tools
 
 <!-- spytrend:tools:start -->
-45 tools, generated from the live server card (https://mcp.spytrend.com/.well-known/mcp/server-card.json) — the authoritative list is `tools/list`.
+53 tools, generated from the live server card (https://mcp.spytrend.com/.well-known/mcp/server-card.json) — the authoritative list is `tools/list`.
 
 | Tool | What it does | Cost |
 |---|---|---|
 | `add_to_favorites` | Save an ad or creative to a folder. | 1 MCP credit per ad including multilang, 10 per creative; already-saved items are free |
+| `analyze_video` | Transcript, hook, beats, shot list, call to action and hashtags of one Instagram, TikTok or YouTube video. | 40 MCP credits per delivered analysis; cached results free |
 | `budget_aggregates` | Modelled monthly ad budget of 1-3 sites: change, acceleration, country shares, spread over creatives. | 1 MCP credit |
 | `compare_startups` | Side-by-side comparison of 2-4 companies: funding, revenue, team, traffic, ads. | Startups Business plan; 5 objects per company card |
+| `download_instagram_video` | A direct file link of one Instagram Reel or post video by its link. | 5 MCP credits per delivered download link; cached results free |
+| `download_youtube_video` | A direct file link of one YouTube video or Short by its link. | 10 MCP credits per delivered download link; cached results free |
 | `enrich_startups` | Company cards for a list of up to 20 domains, per-item status. | Startups Business plan; 5 objects per company card |
 | `find_competitors` | Direct competitors of a site: its saved paid analysis where it exists, otherwise rules and an AI judge; plus look-alike sites by site profile. | 1 MCP credit |
 | `find_similar_ads` | Ads that re-use one creative. | 1 MCP credit per delivered row |
 | `find_similar_creatives` | Creatives visually close to a given one. | 1 MCP credit per delivered row |
 | `find_similar_webmasters` | Accounts whose footprint resembles a given one. | 1 MCP credit per delivered row |
 | `get_ad` | Full ad and media. Multilang: primary creative and all available slides; unavailable primary media is not charged. | 50 MCP credits per multilang-upload ad per new call (all returned slides included); 1 per ordinary ad; 10 per TikTok ad |
+| `get_ad_video_transcript` | The spoken text of an ad's video by ad or creative id, optionally translated. | 0 MCP credits; $0.10 from the dollar balance per new transcript or translation language |
 | `get_ads` | Up to 50 ads by id in one call, each exactly as get_ad returns it; a missing id fails alone. | the sum of the get_ad prices of the delivered ads |
 | `get_ads_analytics` | Get bounded Meta-only totals and status, country, category, domain, advertiser and account breakdowns for an ad selection. | Pro+; 1 MCP credit per delivered row |
 | `get_advertiser` | One advertiser page in full: volume, geos, categories, recent creatives. | 1 MCP credit per delivered row |
 | `get_creative` | One creative in full, with the ads and advertisers re-using it. | 1 MCP credit per delivered row |
 | `get_creative_family_monthly_share` | Monthly shares of a category's top creative families per country beside the same months a year earlier. | 1 MCP credit |
-| `get_influencer` | One creator card from the directory: audience, activity, country, niche. No contacts. | 1 MCP credit |
+| `get_influencer` | One creator card from the directory: audience, activity, country, niche; optionally recent videos/posts. No contacts. | 1 MCP credit; +1 with include_content |
+| `get_instagram_video_markup` | Summary, keywords, brands, on-screen text and scenes of one Instagram video. | 5 MCP credits per delivered markup; cached results free |
 | `get_investor` | One investor card with optional rounds, holdings, funds, links or filings. | Startups Business plan; 1 object per card or row |
 | `get_media` | The image or video behind an ad or creative. Multilang ads use the same primary creative and full carousel as get_ad. | 50 MCP credits per multilang-upload ad per new call (all returned slides included); 1 per ordinary ad; 10 per creative |
 | `get_shop` | One site in full: traffic estimate, commerce stack, advertising rollup. | 1 MCP credit |
@@ -154,6 +159,9 @@ Most services answer one question: *show me this ad.* This one answers a differe
 | `search_startup_news` | Startup news by keyword, company, event type and date. | Startups Business plan; 1 object per row |
 | `search_startups` | Funded companies by sector, country, stage, funding, traffic and investor; facets and summaries. | Startups Business plan; 1 object per row |
 | `search_webmasters` | Find the account behind a group of ads by its domains, pages or tracking ids. | 1 MCP credit per delivered row |
+| `transcribe_instagram_video` | The spoken text of one Instagram video by its link, with language and timed subtitles. | 20 MCP credits per delivered transcript; cached results free |
+| `transcribe_tiktok_video` | The spoken text of one TikTok video by its link, with language and timed subtitles. | 20 MCP credits per delivered transcript; cached results free |
+| `transcribe_youtube_video` | The spoken text of one YouTube video or Short by its link. | 10 MCP credits per delivered transcript; cached results free |
 | `accept_pricing_terms` | Show the MCP pricing terms and record the account's consent once the user agrees. | free |
 | `estimate_cost` | What a tool call would charge and what remains, before making it. | free |
 | `get_web2app_market` | Web2App funnels market: categories, brands and the week's funnels (annual Web2App plan). | 1 token per call |

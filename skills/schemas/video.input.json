@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["url"],
+  "properties": {
+    "url": {"type": "string", "minLength": 1, "maxLength": 2048},
+    "goal": {"type": "string", "enum": ["download", "transcribe", "analyze", "markup"], "default": "transcribe"},
+    "output_mode": {"type": "string", "enum": ["chat", "markdown", "html"]},
+    "language": {"type": "string", "pattern": "^[A-Za-z]{2,8}(-[A-Za-z0-9]{1,8})*$", "maxLength": 16}
+  }
+}
