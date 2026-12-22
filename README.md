@@ -143,7 +143,7 @@ Most services answer one question: *show me this ad.* This one answers a differe
 | `get_trends` | Aggregated rankings by country, advertiser, account, app, destination domain or launch acceleration. | 1 MCP credit per delivered row |
 | `get_usage` | MCP credits left this period and what the plan allows. | free |
 | `get_webmaster` | One account in full: domains, pages, tracking ids, destinations. | 1 MCP credit per delivered row |
-| `get_webmaster_similarity_facets` | What two accounts actually share: domains, pages, tracking ids, geos. | 1 MCP credit per delivered row |
+| `get_webmaster_similarity_facets` | What two accounts actually share: domains, pages, tracking ids, geos. | free |
 | `list_favorites` | What is saved, by folder. | free |
 | `lookup_startup` | Find a company outside the catalog by name or domain. | Startups Business plan; 1 object per found company |
 | `search_ads` | Find ads by keyword, country, category, status, advertiser, destination domain or exact creative match. | 1 MCP credit per delivered row |
