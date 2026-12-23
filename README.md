@@ -5,6 +5,8 @@
 [![Cursor](https://img.shields.io/badge/Cursor-Set%20up-1f1f1f?style=flat-square)](docs/quickstart.md#cursor)
 [![VS Code](https://img.shields.io/badge/VS%20Code-Set%20up-1f1f1f?style=flat-square)](docs/quickstart.md#vs-code)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-spytrend-spytrend-mcp-10982ebb/badge.svg)](https://www.tensorblock.co/mcp/servers/github-spytrend-spytrend-mcp-10982ebb)
+
 **Spytrend is an advertising analytics platform.** This repository is the official home of its MCP
 server: one URL, a browser sign-in, and your AI assistant works with Meta and TikTok advertising
 data directly — ads, the images and videos behind them, advertisers, and whoever is running them.
