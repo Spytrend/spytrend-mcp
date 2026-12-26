@@ -110,7 +110,7 @@ Most services answer one question: *show me this ad.* This one answers a differe
 ## Tools
 
 <!-- spytrend:tools:start -->
-42 tools, generated from the live server card (https://mcp.spytrend.com/.well-known/mcp/server-card.json) — the authoritative list is `tools/list`.
+41 tools, generated from the live server card (https://mcp.spytrend.com/.well-known/mcp/server-card.json) — the authoritative list is `tools/list`.
 
 | Tool | What it does | Cost |
 |---|---|---|
@@ -155,7 +155,6 @@ Most services answer one question: *show me this ad.* This one answers a differe
 | `get_web2app_market` | Web2App funnels market: categories, brands and the week's funnels (annual Web2App plan). | 1 token per call |
 | `search_affiliate_offers` | Nutra and crypto affiliate offers with their ads (annual Nutra / Crypto plan). | 1 token per delivered row |
 | `get_affiliate_celebrities` | Celebrities nutra and crypto landing pages use, with their ads and sites (annual Nutra / Crypto plan). | 1 token per call |
-| `get_gambling_markup_facets` | Gambling hooks, angles, slots and providers ranked by popularity with human formulations (Gambling Affiliate plan). | 1 token per call |
 <!-- spytrend:tools:end -->
 
 > A page returns 20 rows unless you ask for more, and never more than 200. You are charged for rows
