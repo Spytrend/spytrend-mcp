@@ -525,7 +525,7 @@ Anything that looks like a genuine fault: <https://spytrend.com/contact/>.
 | `get_ad` | Full ad and media. Multilang: primary creative and all available slides; unavailable primary media is not charged. | 50 MCP credits per multilang-upload ad per new call (all returned slides included); 1 per ordinary ad; 10 per TikTok ad |
 | `get_ad_video_transcript` | The spoken text of an ad's video by ad or creative id, optionally translated. | 0 MCP credits; $0.10 from the dollar balance per new transcript or translation language |
 | `get_ads` | Up to 50 ads by id in one call, each exactly as get_ad returns it; a missing id fails alone. | the sum of the get_ad prices of the delivered ads |
-| `get_ads_analytics` | Get bounded Meta-only totals and status, country, category, domain, advertiser and account breakdowns for an ad selection. | Pro+; 1 MCP credit per delivered row |
+| `get_ads_analytics` | Get bounded Meta-only totals and status, country, category, domain, advertiser and account breakdowns for an ad selection. | needs a paid plan; 1 MCP credit per delivered row |
 | `get_advertiser` | One advertiser page in full: volume, geos, categories, recent creatives. | 1 MCP credit per delivered row |
 | `get_creative` | One creative in full, with the ads and advertisers re-using it. | 1 MCP credit per delivered row |
 | `get_creative_family_monthly_share` | Monthly shares of a category's top creative families per country beside the same months a year earlier. | 1 MCP credit |
